@@ -201,13 +201,13 @@ resources/views/
 
 ## 6. Fase 3 — Fondasi UI & Design System (Acuan: `design.md` §2–§7)
 
-- [ ] **T3.1 — Design tokens Tailwind v4** (`resources/css/app.css`)
+- [x] **T3.1 — Design tokens Tailwind v4** (`resources/css/app.css`)
   - Tambahkan di `@theme`: `--color-brand: #7A1C40; --color-brand-hover: #5E1531; --color-brand-tint: #FDF2F6; --color-canvas: #F7F7F8; --color-line: #E4E4E7; --color-line-strong: #D4D4D8; --color-ink: #18181B; --color-ink-2: #52525B; --color-ink-3: #71717A;` + warna status (`warning`, `success`, `danger`, `neutral` — text/bg/border sesuai `design.md §2.1`).
   - Load font `Instrument Sans` (Bunny Fonts / `@fontsource`) di layout.
   - Tambahkan style `@media print` global: sembunyikan `[data-print-hide]` (sidebar, topbar, filter, tombol).
   - Tambahkan `[x-cloak]{display:none}`.
 
-- [ ] **T3.2 — Komponen Blade dasar** (`resources/views/components/`)
+- [x] **T3.2 — Komponen Blade dasar** (`resources/views/components/`)
   | Komponen | Spesifikasi singkat |
   | :--- | :--- |
   | `button` | props `variant` (`primary`/`secondary`/`success`/`danger`/`danger-outline`/`ghost`), `size` (`sm`/`md`/`lg`), `type`, `href` (render `<a>` jika ada). Focus ring brand, disabled `opacity-50`. |
@@ -226,20 +226,20 @@ resources/views/
   | `pagination` | Override view pagination Laravel (`php artisan vendor:publish --tag=laravel-pagination`) dengan gaya `design.md §6.3` + teks "Menampilkan x–y dari z data". |
   | `icon` | SVG inline Lucide terbatas: `menu`, `x`, `search`, `chevron-down`, dan ikon sidebar (`layout-dashboard`, `users`, `graduation-cap`, `tags`, `book-open`, `calendar`, `clipboard-check`, `star`, `file-text`, `settings`, `user`, `log-out`). `stroke-width 1.75`. |
 
-- [ ] **T3.3 — Layout panel `layouts/app.blade.php`** (App Shell)
+- [x] **T3.3 — Layout panel `layouts/app.blade.php`** (App Shell)
   - Props/slot: `title`, `breadcrumbs`, konten.
   - **Sidebar** fixed `w-60` sesuai Bagian 2; brand header `h-14 px-3` (nama akademi dari setting); menu dirender dari konfigurasi per role (`config/navigation.php` atau `App\Support\Navigation::for($user)`), item aktif via `request()->routeIs(...)`. Superadmin memakai label grup (*Utama, Pengguna, Akademik, Operasional*). Menu `Manajemen Pendaftaran` menampilkan counter pending (teks polos). Bagian bawah: `Profil Saya` & `Keluar` (form POST).
   - **Topbar** sticky `h-14`: hamburger, divider, `<x-breadcrumb>`, user menu dropdown (nama + label role → `Profil Saya`, `Keluar`).
   - **Hamburger (Alpine)**: state `sidebarOpen` (desktop, persist `localStorage`) & `mobileOpen` (drawer + backdrop `bg-zinc-900/40`). Konten `lg:pl-60` ↔ `lg:pl-0`, transisi 200ms.
   - Main: `bg-canvas min-h-screen px-4 py-5 lg:px-6`, render `<x-toast>`.
 
-- [ ] **T3.4 — Layout `guest` (auth) & `public` (landing)**
+- [x] **T3.4 — Layout `guest` (auth) & `public` (landing)**
   - `guest`: canvas, kartu `max-w-md`, breadcrumb ringan di atas kartu (`Home > Masuk`).
   - `public`: navbar sticky `h-16` (nama akademi, anchor `Program`, `Daftar Kelas`, `Tentang`, tombol `Masuk`/`Daftar Siswa` atau `Dashboard` jika login), footer dari setting.
 
-- [ ] **T3.5 — Halaman login & register final** (`design.md §8.1 B`) memakai layout `guest` & komponen form.
+- [x] **T3.5 — Halaman login & register final** (`design.md §8.1 B`) memakai layout `guest` & komponen form.
 
-- [ ] **T3.6 — Halaman contoh styleguide (dev only)**
+- [x] **T3.6 — Halaman contoh styleguide (dev only)**
   - Route `/dev/ui` (hanya `app()->isLocal()`) menampilkan semua komponen untuk QA visual. Hapus/disable sebelum rilis.
   - **Verifikasi Fase 3:** cek manual desktop & mobile: sidebar padding rapat, hamburger collapse + drawer, breadcrumb tampil, tidak ada tombol "Kembali".
 
@@ -249,37 +249,37 @@ resources/views/
 
 > Semua halaman di fase ini memakai layout `app`, breadcrumb `Home > Manajemen X`, `page-header` dengan tombol primary di kanan, `filter-bar`, `table`, pagination, dan aksi baris berupa **tombol teks** `sm`.
 
-- [ ] **T4.1 — Manajemen Kategori** (`/admin/categories`, **modal-based**)
+- [x] **T4.1 — Manajemen Kategori** (`/admin/categories`, **modal-based**)
   - Index: tabel Nama, Rentang Usia, Jumlah Kelas (`withCount`), Status (badge), Aksi (`Edit`, `Hapus`).
   - `Tambah Kategori` & `Edit` → **form modal `max-w-lg`** (error bag `category`, modal auto-buka kembali saat gagal validasi; untuk edit, simpan `editing_id` di old input).
   - `Hapus` → `confirm-modal`; jika kategori punya kelas → tolak dengan flash error "Kategori masih digunakan oleh N kelas." (BR-07).
 
-- [ ] **T4.2 — Manajemen Guru** (`/admin/teachers`, halaman penuh untuk create/edit)
+- [x] **T4.2 — Manajemen Guru** (`/admin/teachers`, halaman penuh untuk create/edit)
   - Index: Nama, Email, Telepon, Jumlah Kelas, Izin Input Nilai (badge `Diizinkan`/`Nonaktif`), Status Akun, Aksi (`Edit`, `Reset Password`, `Nonaktifkan/Aktifkan`).
   - Create/Edit (`max-w-2xl`): nama, email, telepon, spesialisasi, bio, password awal (create saja), status aktif, toggle `can_input_grades`. Transaksi: `User(role=teacher)` + `TeacherProfile`.
   - `Reset Password` → form modal `max-w-md` (password + konfirmasi).
   - `Nonaktifkan` → confirm modal (ubah `is_active`). Hapus permanen tidak disediakan jika guru mengampu kelas; tampilkan alasan.
 
-- [ ] **T4.3 — Manajemen Siswa** (`/admin/students`)
+- [x] **T4.3 — Manajemen Siswa** (`/admin/students`)
   - Index: Nama, Email, Telepon, Tanggal Lahir, Kelas Aktif (count approved), Status, Aksi (`Detail`, `Edit`, `Nonaktifkan`).
   - Create/Edit halaman penuh (`max-w-2xl`) termasuk field profil siswa.
   - Detail (`Home > Manajemen Siswa > {Nama}`): biodata + 3 section: Kelas Diikuti, Riwayat Pendaftaran, Riwayat Nilai.
   - Reset password via modal; nonaktif via confirm modal.
 
-- [ ] **T4.4 — Manajemen Kelas** (`/admin/classes`, halaman penuh create/edit)
+- [x] **T4.4 — Manajemen Kelas** (`/admin/classes`, halaman penuh create/edit)
   - Filter: kategori, guru, status, search. Tabel: Nama, Kategori, Guru, Kapasitas (`terisi / maks`, tabular-nums), Status, Aksi (`Edit`, `Arsipkan`).
   - Form: nama, kategori (hanya aktif), guru (hanya teacher aktif), deskripsi, kapasitas (min 1), status.
   - Validasi: kapasitas tidak boleh < jumlah approved saat ini.
   - Jika `teacher_id` diubah dan kelas punya jadwal → panggil `ScheduleConflictService::checkTeacherForClass()`; jika bentrok tolak dengan pesan spesifik.
   - Arsipkan → confirm modal (`status=archived`). Hard delete hanya jika tidak ada enrollment.
 
-- [ ] **T4.5 — `ScheduleConflictService` + Manajemen Jadwal** (`/admin/schedules`, **modal-based**)
+- [x] **T4.5 — `ScheduleConflictService` + Manajemen Jadwal** (`/admin/schedules`, **modal-based**)
   - Service: `findRoomConflict(array $data, ?int $ignoreId)` & `findTeacherConflict(int $teacherId, array $data, ?int $ignoreId)` memakai query persis `database.md §5.3` (perbandingan ruangan case-insensitive & trim). Return schedule bentrok (dengan kelas) atau `null`.
   - FormRequest `ScheduleRequest`: `dance_class_id` exists, `day_of_week` 1–7, `start_time`/`end_time` `date_format:H:i`, `end_time` after `start_time`, `period` default dari setting `active_period`, `room` required. Validasi bentrok di `after()` hook → pesan: "Bentrok ruangan: Studio A sudah dipakai kelas Ballet Kids pada Senin 09:00 - 10:30." / "Bentrok guru: Budi sudah mengajar kelas X pada ...".
   - Index: filter periode/hari/kelas/ruangan; tabel Hari, Jam, Kelas, Guru, Ruangan, Periode, Aksi (`Edit` modal, `Hapus` confirm). Urut `day_of_week, start_time`.
   - **Test** (`tests/Feature/Admin/ScheduleConflictTest.php`): bentrok ruangan, bentrok guru, jam bersinggungan tepat di batas (10:30 selesai vs 10:30 mulai → **tidak** bentrok), edit diri sendiri tidak bentrok, periode berbeda tidak bentrok.
 
-- [ ] **T4.6 — Test master data**: CRUD kategori/kelas/guru/siswa happy-path; proteksi hapus kategori terpakai; kapasitas < approved ditolak; non-admin → 403.
+- [x] **T4.6 — Test master data**: CRUD kategori/kelas/guru/siswa happy-path; proteksi hapus kategori terpakai; kapasitas < approved ditolak; non-admin → 403.
 
 ---
 
@@ -437,8 +437,8 @@ resources/views/
 | 0 | Persiapan proyek | ☑ |
 | 1 | Fondasi database | ☑ |
 | 2 | Autentikasi & RBAC | ☑ |
-| 3 | Design system & layout | ☐ |
-| 4 | Master data superadmin | ☐ |
+| 3 | Design system & layout | ☑ |
+| 4 | Master data superadmin | ☑ |
 | 5 | Publik, katalog & pendaftaran siswa | ☐ |
 | 6 | Verifikasi pendaftaran | ☐ |
 | 7 | Kelas saya & jadwal siswa | ☐ |

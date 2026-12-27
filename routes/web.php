@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DanceClassController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\ScheduleController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -29,6 +34,23 @@ Route::prefix('admin')
     ->middleware(['auth', 'active', 'role:superadmin'])
     ->group(function (): void {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+
+        Route::resource('teachers', TeacherController::class)->except(['show']);
+        Route::patch('/teachers/{teacher}/toggle-active', [TeacherController::class, 'toggleActive'])->name('teachers.toggle-active');
+        Route::put('/teachers/{teacher}/password', [TeacherController::class, 'updatePassword'])->name('teachers.password');
+
+        Route::resource('students', StudentController::class)->except(['destroy']);
+        Route::patch('/students/{student}/toggle-active', [StudentController::class, 'toggleActive'])->name('students.toggle-active');
+        Route::put('/students/{student}/password', [StudentController::class, 'updatePassword'])->name('students.password');
+
+        Route::resource('classes', DanceClassController::class)
+            ->except(['show'])
+            ->parameters(['classes' => 'class']);
+        Route::patch('/classes/{class}/archive', [DanceClassController::class, 'archive'])->name('classes.archive');
+
+        Route::resource('schedules', ScheduleController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
 Route::prefix('teacher')
@@ -44,3 +66,7 @@ Route::prefix('student')
     ->group(function (): void {
         Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
     });
+
+if (app()->isLocal()) {
+    Route::get('/dev/ui', fn () => view('dev.ui'))->name('dev.ui');
+}
