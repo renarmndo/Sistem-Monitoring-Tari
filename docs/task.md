@@ -314,20 +314,20 @@ resources/views/
 
 ## 9. Fase 6 — Superadmin: Verifikasi Pendaftaran (Acuan: `prd.md` F-ADM-07, `database.md` §5.1–5.2)
 
-- [ ] **T6.1 — `EnrollmentService::approve(Enrollment $e, User $admin)`**
+- [x] **T6.1 — `EnrollmentService::approve(Enrollment $e, User $admin)`**
   - `DB::transaction` + `DanceClass::lockForUpdate()->find()`; hitung approved; jika `>= capacity` → lempar `DomainException("Kapasitas kelas sudah penuh, tidak dapat menyetujui pendaftaran ini.")`.
   - Hanya dari status `pending`. Set `approved`, `verified_by`, `verified_at`.
 
-- [ ] **T6.2 — `EnrollmentService::reject(Enrollment $e, User $admin, string $reason)`**
+- [x] **T6.2 — `EnrollmentService::reject(Enrollment $e, User $admin, string $reason)`**
   - Hanya dari `pending`. Set `rejected`, `rejection_reason`, `active_lock_key = null`, `verified_by`, `verified_at`.
 
-- [ ] **T6.3 — Halaman Manajemen Pendaftaran** (`/admin/enrollments`)
+- [x] **T6.3 — Halaman Manajemen Pendaftaran** (`/admin/enrollments`)
   - Tab status `Semua / Menunggu / Disetujui / Ditolak` (query `?status=`), filter kelas, search siswa. Default tab: `Menunggu`.
   - Tabel: Tanggal, Siswa, Kelas & Kategori, Sisa Kuota, Status, Aksi.
   - `pending`: `Setujui` → confirm modal (tampilkan sisa kuota aktual, tombol varian `success` "Setujui Pendaftaran"); `Tolak` → form modal (textarea alasan wajib, min 5, tombol `danger` "Tolak Pendaftaran").
   - `approved/rejected`: `Detail` → detail modal (verifikator, waktu, alasan).
 
-- [ ] **T6.4 — Test**: approve sukses & muncul di kelas; approve saat penuh gagal; reject mengosongkan `active_lock_key`; approve/reject enrollment non-pending gagal; aksi oleh non-admin 403.
+- [x] **T6.4 — Test**: approve sukses & muncul di kelas; approve saat penuh gagal; reject mengosongkan `active_lock_key`; approve/reject enrollment non-pending gagal; aksi oleh non-admin 403.
 
 ---
 
@@ -440,7 +440,7 @@ resources/views/
 | 3 | Design system & layout | ☑ |
 | 4 | Master data superadmin | ☑ |
 | 5 | Publik, katalog & pendaftaran siswa | ☑ |
-| 6 | Verifikasi pendaftaran | ☐ |
+| 6 | Verifikasi pendaftaran | ☑ |
 | 7 | Kelas saya & jadwal siswa | ☐ |
 | 8 | Panel guru | ☐ |
 | 9 | Penilaian & evaluasi | ☐ |

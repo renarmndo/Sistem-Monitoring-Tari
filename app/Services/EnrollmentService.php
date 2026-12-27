@@ -60,4 +60,71 @@ class EnrollmentService
             throw $e;
         }
     }
+
+    /**
+     * @throws DomainException
+     */
+    public function approve(Enrollment $enrollment, User $admin): Enrollment
+    {
+        return DB::transaction(function () use ($enrollment, $admin): Enrollment {
+            /** @var Enrollment $lockedEnrollment */
+            $lockedEnrollment = Enrollment::query()
+                ->lockForUpdate()
+                ->findOrFail($enrollment->id);
+
+            if ($lockedEnrollment->status !== EnrollmentStatus::Pending) {
+                throw new DomainException('Hanya pendaftaran berstatus menunggu yang dapat disetujui.');
+            }
+
+            /** @var DanceClass $danceClass */
+            $danceClass = DanceClass::query()
+                ->lockForUpdate()
+                ->findOrFail($lockedEnrollment->dance_class_id);
+
+            $approvedCount = Enrollment::query()
+                ->where('dance_class_id', $danceClass->id)
+                ->where('status', EnrollmentStatus::Approved->value)
+                ->count();
+
+            if ($approvedCount >= $danceClass->capacity) {
+                throw new DomainException('Kapasitas kelas sudah penuh, tidak dapat menyetujui pendaftaran ini.');
+            }
+
+            $lockedEnrollment->update([
+                'status' => EnrollmentStatus::Approved,
+                'rejection_reason' => null,
+                'verified_by' => $admin->id,
+                'verified_at' => now(),
+            ]);
+
+            return $lockedEnrollment->fresh(['student', 'danceClass', 'verifier']);
+        });
+    }
+
+    /**
+     * @throws DomainException
+     */
+    public function reject(Enrollment $enrollment, User $admin, string $reason): Enrollment
+    {
+        return DB::transaction(function () use ($enrollment, $admin, $reason): Enrollment {
+            /** @var Enrollment $lockedEnrollment */
+            $lockedEnrollment = Enrollment::query()
+                ->lockForUpdate()
+                ->findOrFail($enrollment->id);
+
+            if ($lockedEnrollment->status !== EnrollmentStatus::Pending) {
+                throw new DomainException('Hanya pendaftaran berstatus menunggu yang dapat ditolak.');
+            }
+
+            $lockedEnrollment->update([
+                'status' => EnrollmentStatus::Rejected,
+                'active_lock_key' => null,
+                'rejection_reason' => trim($reason),
+                'verified_by' => $admin->id,
+                'verified_at' => now(),
+            ]);
+
+            return $lockedEnrollment->fresh(['student', 'danceClass', 'verifier']);
+        });
+    }
 }
