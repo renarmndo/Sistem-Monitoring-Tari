@@ -123,14 +123,14 @@ resources/views/
 
 ## 4. Fase 1 — Fondasi Database (Acuan: `database.md` §1–§7)
 
-- [ ] **T1.1 — Enum PHP** (`app/Enums/`)
+- [x] **T1.1 — Enum PHP** (`app/Enums/`)
   - `UserRole`: `Superadmin='superadmin'`, `Teacher='teacher'`, `Student='student'` + method `label()` (`Superadmin`, `Guru`, `Siswa`) dan `dashboardRoute()` (`admin.dashboard` / `teacher.dashboard` / `student.dashboard`).
   - `ClassStatus`: `Open='open'`, `Closed='closed'`, `Archived='archived'` + `label()` (`Dibuka`, `Ditutup`, `Arsip`) + `badgeVariant()`.
   - `EnrollmentStatus`: `Pending`, `Approved`, `Rejected` + `label()` (`Menunggu`, `Disetujui`, `Ditolak`) + `badgeVariant()` (`warning`, `success`, `danger`).
   - `DayOfWeek` (int `1..7`): `label()` → `Senin`..`Minggu`.
   - `Grade`: `A`, `B`, `C`, `D` + `label()` (`Sangat Baik`, `Baik`, `Cukup`, `Perlu Bimbingan`) + static `fromScore(?float): ?self` (aturan `database.md §5.4`).
 
-- [ ] **T1.2 — Migrasi** (urutan persis `database.md §7.1`)
+- [x] **T1.2 — Migrasi** (urutan persis `database.md §7.1`)
   1. `add_role_and_status_columns_to_users_table`: `name` → panjang tetap boleh; tambah `phone` (string 25, nullable), `role` (string 20, default `student`), `is_active` (bool, default true), `avatar_path` (nullable), `softDeletes()`, index `(role, is_active)`, index `name`.
   2. `create_student_profiles_table` (`user_id` unique FK cascade, `date_of_birth` date index, `address` text nullable).
   3. `create_teacher_profiles_table` (`user_id` unique FK cascade, `specialization`, `bio`, `can_input_grades` default true + index).
@@ -143,7 +143,7 @@ resources/views/
   - Semua `down()` harus bisa rollback bersih.
   - **Verifikasi:** `php artisan migrate:fresh` dan `php artisan migrate:rollback` sukses di MySQL.
 
-- [ ] **T1.3 — Model Eloquent & relasi** (acuan `database.md §4.2`)
+- [x] **T1.3 — Model Eloquent & relasi** (acuan `database.md §4.2`)
   - `User`: fillable baru, `casts` (`role` → `UserRole`, `is_active` → bool, `password` → hashed), `SoftDeletes`, relasi `studentProfile`, `teacherProfile`, `taughtClasses`, `enrollments`, helper `isSuperadmin()`, `isTeacher()`, `isStudent()`, scope `role(UserRole)`, `active()`.
   - `DanceClass`: `SoftDeletes`, cast `status` → `ClassStatus`, relasi `category`, `teacher`, `schedules` (order by `day_of_week`, `start_time`), `enrollments`, `approvedEnrollments`, `students` (`belongsToMany` via `enrollments` dengan `wherePivot('status','approved')`). Accessor `remaining_capacity` (butuh `approved_enrollments_count`), method `isOpenForEnrollment()`. Auto-slug unik saat `creating`/`updating` nama.
   - `Category`: `SoftDeletes`, auto-slug, relasi `danceClasses`, scope `active()`.
@@ -152,11 +152,11 @@ resources/views/
   - `Assessment`: cast `score` decimal:2, `grade` → `Grade`, `assessment_date` date; relasi `enrollment`, `creator`, `updater`.
   - `StudentProfile`, `TeacherProfile` (cast `can_input_grades` bool, `date_of_birth` date), `SystemSetting`.
 
-- [ ] **T1.4 — Factories**
+- [x] **T1.4 — Factories**
   - Update `UserFactory` dengan state `superadmin()`, `teacher()` (auto-buat `teacherProfile`), `student()` (auto-buat `studentProfile`), `inactive()`.
   - Buat factory: `CategoryFactory`, `DanceClassFactory` (state `open/closed/archived`, `capacity(n)`), `ScheduleFactory`, `EnrollmentFactory` (state `pending/approved/rejected` yang mengisi `active_lock_key` dengan benar), `AssessmentFactory`.
 
-- [ ] **T1.5 — Seeders** (acuan `database.md §7.2`)
+- [x] **T1.5 — Seeders** (acuan `database.md §7.2`)
   - `SuperadminSeeder`: `admin@akademitari.test` / password `password` (catat di README sebagai kredensial dev).
   - `CategorySeeder`: `Kids` (5–12 tahun), `Teen` (13–17 tahun), `Adult` (18+ tahun).
   - `SystemSettingSeeder`: 11 key default sesuai tabel `database.md §7.2`.
@@ -164,7 +164,7 @@ resources/views/
   - `DatabaseSeeder` memanggil semuanya berurutan; gunakan `updateOrCreate` agar idempoten.
   - **Verifikasi:** `php artisan migrate:fresh --seed` sukses dua kali berturut-turut.
 
-- [ ] **T1.6 — Test fondasi DB** (`tests/Feature/Database/`)
+- [x] **T1.6 — Test fondasi DB** (`tests/Feature/Database/`)
   - Set `tests/Pest.php` agar Feature test memakai `RefreshDatabase`.
   - Test: unique `active_lock_key` menolak insert duplikat; dua record `NULL` diizinkan; `Grade::fromScore` (84.99→B, 85→A, 59.99→D, null→null); hard delete `Category` yang punya kelas gagal (FK restrict).
   - **Verifikasi:** `php artisan test` hijau (SQLite `:memory:`).
@@ -435,7 +435,7 @@ resources/views/
 | Fase | Fokus | Status |
 | :--- | :--- | :---: |
 | 0 | Persiapan proyek | ☑ |
-| 1 | Fondasi database | ☐ |
+| 1 | Fondasi database | ☑ |
 | 2 | Autentikasi & RBAC | ☐ |
 | 3 | Design system & layout | ☐ |
 | 4 | Master data superadmin | ☐ |
