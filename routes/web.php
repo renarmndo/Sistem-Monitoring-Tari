@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AssessmentController as AdminAssessmentController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DanceClassController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -11,11 +12,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\Student\AssessmentController as StudentAssessmentController;
 use App\Http\Controllers\Student\ClassCatalogController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
 use App\Http\Controllers\Student\MyClassController as StudentMyClassController;
 use App\Http\Controllers\Student\ScheduleController as StudentScheduleController;
+use App\Http\Controllers\Teacher\AssessmentController as TeacherAssessmentController;
 use App\Http\Controllers\Teacher\ClassController as TeacherClassController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use App\Http\Controllers\Teacher\ScheduleController as TeacherScheduleController;
@@ -62,6 +65,9 @@ Route::prefix('admin')
         Route::get('/enrollments', [AdminEnrollmentController::class, 'index'])->name('enrollments.index');
         Route::patch('/enrollments/{enrollment}/approve', [AdminEnrollmentController::class, 'approve'])->name('enrollments.approve');
         Route::patch('/enrollments/{enrollment}/reject', [AdminEnrollmentController::class, 'reject'])->name('enrollments.reject');
+
+        Route::get('/assessments/classes/{class}/students', [AdminAssessmentController::class, 'students'])->name('assessments.students');
+        Route::resource('assessments', AdminAssessmentController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
 Route::prefix('teacher')
@@ -73,6 +79,9 @@ Route::prefix('teacher')
         Route::get('/classes/{class:slug}', [TeacherClassController::class, 'show'])->name('classes.show');
         Route::get('/schedules', [TeacherScheduleController::class, 'index'])->name('schedules.index');
         Route::get('/students', [TeacherStudentController::class, 'index'])->name('students.index');
+        Route::get('/assessments', [TeacherAssessmentController::class, 'index'])->name('assessments.index');
+        Route::post('/assessments', [TeacherAssessmentController::class, 'store'])->name('assessments.store');
+        Route::put('/assessments/{assessment}', [TeacherAssessmentController::class, 'update'])->name('assessments.update');
     });
 
 Route::prefix('student')
@@ -86,6 +95,7 @@ Route::prefix('student')
         Route::post('/enrollments', [StudentEnrollmentController::class, 'store'])->name('enrollments.store');
         Route::get('/my-classes', [StudentMyClassController::class, 'index'])->name('my-classes.index');
         Route::get('/schedules', [StudentScheduleController::class, 'index'])->name('schedules.index');
+        Route::get('/assessments', [StudentAssessmentController::class, 'index'])->name('assessments.index');
     });
 
 if (app()->isLocal()) {

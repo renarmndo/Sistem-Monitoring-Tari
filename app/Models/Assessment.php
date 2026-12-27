@@ -37,6 +37,15 @@ class Assessment extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saving(function (Assessment $assessment): void {
+            $assessment->grade = $assessment->score !== null
+                ? Grade::fromScore((float) $assessment->score)
+                : null;
+        });
+    }
+
     public function enrollment(): BelongsTo
     {
         return $this->belongsTo(Enrollment::class);

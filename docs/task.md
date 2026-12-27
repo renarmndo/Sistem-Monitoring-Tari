@@ -352,22 +352,22 @@ resources/views/
 
 ## 12. Fase 9 — Penilaian & Evaluasi (Acuan: `prd.md` F-TCH-05, F-ADM-08, F-STU-06, BR-04/05)
 
-- [ ] **T9.1 — `GradeCalculator` / pemakaian `Grade::fromScore`** dipanggil di service/observer sebelum simpan assessment (grade tidak pernah diinput manual).
-- [ ] **T9.2 — `AssessmentPolicy`**
+- [x] **T9.1 — `GradeCalculator` / pemakaian `Grade::fromScore`** dipanggil di service/observer sebelum simpan assessment (grade tidak pernah diinput manual).
+- [x] **T9.2 — `AssessmentPolicy`**
   - `canTeacherGrade(User $teacher)`: `SettingService::bool('allow_teacher_grading') && $teacher->teacherProfile->can_input_grades`.
   - `create/update` oleh guru: enrollment harus `approved` & kelasnya milik guru tsb. Superadmin: selalu boleh.
   - Jika guru tidak punya izin nilai: tetap boleh membuat/ubah assessment **tanpa `score`** (hanya `evaluation_notes`/`progress_notes`) — backend wajib membuang/menolak field `score` (403 jika dikirim).
-- [ ] **T9.3 — Penilaian Siswa guru** (`/teacher/assessments`)
+- [x] **T9.3 — Penilaian Siswa guru** (`/teacher/assessments`)
   - Filter kelas (wajib pilih kelas sebelum tabel muncul, default kelas pertama) & periode (default `active_period`).
   - Tabel siswa approved: nama, nilai terakhir + predikat, ringkasan catatan, aksi `Beri Nilai` / `Edit Nilai`.
   - **Form modal `max-w-lg`**: nama & kelas (read-only), periode, tanggal, skor 0–100 (preview predikat live via Alpine), catatan evaluasi, catatan perkembangan.
   - Jika izin nilai nonaktif: banner info netral di atas halaman ("Akses input nilai saat ini dinonaktifkan oleh Administrator. Anda tetap dapat menambahkan catatan evaluasi."), field skor disembunyikan.
-- [ ] **T9.4 — Manajemen Nilai superadmin** (`/admin/assessments`)
+- [x] **T9.4 — Manajemen Nilai superadmin** (`/admin/assessments`)
   - Filter kelas, kategori, periode, guru, search siswa. Tabel: siswa, kelas, periode, skor & predikat, "Diperbarui oleh" (nama + tanggal), aksi `Detail` (modal), `Koreksi` (form modal), `Hapus` (confirm modal).
   - `Tambah Nilai` (form modal): pilih kelas → pilih siswa approved (select dependen; boleh dengan reload GET sederhana atau endpoint JSON kecil `admin.assessments.students`).
   - Setiap simpan mengisi `created_by` (create) / `updated_by` (update).
-- [ ] **T9.5 — Nilai & Evaluasi siswa** (`/student/assessments`): filter kelas/periode, ringkasan (rata-rata skor, jumlah evaluasi), tabel tanggal, kelas, skor, predikat, penilai, ringkasan catatan, `Detail` (modal catatan lengkap).
-- [ ] **T9.6 — Test**: mapping predikat; guru tanpa izin tidak bisa mengirim skor (403) tetapi bisa catatan; setting global off memblokir semua guru; guru tidak bisa menilai siswa kelas lain; admin koreksi mengisi `updated_by`; siswa hanya melihat nilai miliknya.
+- [x] **T9.5 — Nilai & Evaluasi siswa** (`/student/assessments`): filter kelas/periode, ringkasan (rata-rata skor, jumlah evaluasi), tabel tanggal, kelas, skor, predikat, penilai, ringkasan catatan, `Detail` (modal catatan lengkap).
+- [x] **T9.6 — Test**: mapping predikat; guru tanpa izin tidak bisa mengirim skor (403) tetapi bisa catatan; setting global off memblokir semua guru; guru tidak bisa menilai siswa kelas lain; admin koreksi mengisi `updated_by`; siswa hanya melihat nilai miliknya.
 
 ---
 
@@ -443,7 +443,7 @@ resources/views/
 | 6 | Verifikasi pendaftaran | ☑ |
 | 7 | Kelas saya & jadwal siswa | ☑ |
 | 8 | Panel guru | ☑ |
-| 9 | Penilaian & evaluasi | ☐ |
+| 9 | Penilaian & evaluasi | ☑ |
 | 10 | Dashboard, profil, laporan, pengaturan | ☐ |
 | 11 | QA, polishing, serah terima | ☐ |
 
