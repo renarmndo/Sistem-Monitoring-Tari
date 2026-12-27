@@ -333,9 +333,9 @@ resources/views/
 
 ## 10. Fase 7 — Siswa: Kelas Saya & Jadwal (Acuan: `prd.md` F-STU-04/05, BR-08)
 
-- [ ] **T7.1 — Kelas Saya** (`/student/my-classes`): daftar kelas dengan enrollment `approved` (kartu: kelas, kategori, guru, jadwal ringkas, link `Jadwal` & `Nilai` terfilter kelas). Empty state + tombol `Lihat Daftar Kelas`.
-- [ ] **T7.2 — Jadwal Tari** (`/student/schedules`): seluruh jadwal kelas approved, filter kelas & periode, dikelompokkan per hari (`Senin`..`Minggu`, urut jam). Kolom: jam, kelas, guru, ruangan, periode.
-- [ ] **T7.3 — Test**: kelas pending/rejected tidak muncul; setelah approve otomatis muncul di Kelas Saya & Jadwal (BR-08).
+- [x] **T7.1 — Kelas Saya** (`/student/my-classes`): daftar kelas dengan enrollment `approved` (kartu: kelas, kategori, guru, jadwal ringkas, link `Jadwal` & `Nilai` terfilter kelas). Empty state + tombol `Lihat Daftar Kelas`.
+- [x] **T7.2 — Jadwal Tari** (`/student/schedules`): seluruh jadwal kelas approved, filter kelas & periode, dikelompokkan per hari (`Senin`..`Minggu`, urut jam). Kolom: jam, kelas, guru, ruangan, periode.
+- [x] **T7.3 — Test**: kelas pending/rejected tidak muncul; setelah approve otomatis muncul di Kelas Saya & Jadwal (BR-08).
 
 ---
 
@@ -441,7 +441,7 @@ resources/views/
 | 4 | Master data superadmin | ☑ |
 | 5 | Publik, katalog & pendaftaran siswa | ☑ |
 | 6 | Verifikasi pendaftaran | ☑ |
-| 7 | Kelas saya & jadwal siswa | ☐ |
+| 7 | Kelas saya & jadwal siswa | ☑ |
 | 8 | Panel guru | ☐ |
 | 9 | Penilaian & evaluasi | ☐ |
 | 10 | Dashboard, profil, laporan, pengaturan | ☐ |

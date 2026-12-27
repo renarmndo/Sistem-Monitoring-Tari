@@ -120,6 +120,14 @@
                             <p class="text-xs text-ink-2 leading-5">
                                 Anda telah terdaftar aktif di kelas ini. Jadwal latihan dapat dipantau di menu Jadwal Tari.
                             </p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <x-button :href="route('student.my-classes.index')" variant="secondary" size="sm" class="w-full">
+                                    Kelas Saya
+                                </x-button>
+                                <x-button :href="route('student.schedules.index', ['dance_class_id' => $danceClass->id])" variant="secondary" size="sm" class="w-full">
+                                    Jadwal Tari
+                                </x-button>
+                            </div>
                         </div>
                     @elseif ($activeEnrollment?->status === EnrollmentStatus::Pending)
                         <div class="space-y-3">

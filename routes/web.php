@@ -14,6 +14,8 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Student\ClassCatalogController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
+use App\Http\Controllers\Student\MyClassController as StudentMyClassController;
+use App\Http\Controllers\Student\ScheduleController as StudentScheduleController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -75,6 +77,8 @@ Route::prefix('student')
         Route::get('/classes/{class:slug}', [ClassCatalogController::class, 'show'])->name('classes.show');
         Route::get('/enrollments', [StudentEnrollmentController::class, 'index'])->name('enrollments.index');
         Route::post('/enrollments', [StudentEnrollmentController::class, 'store'])->name('enrollments.store');
+        Route::get('/my-classes', [StudentMyClassController::class, 'index'])->name('my-classes.index');
+        Route::get('/schedules', [StudentScheduleController::class, 'index'])->name('schedules.index');
     });
 
 if (app()->isLocal()) {
