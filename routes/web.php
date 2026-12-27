@@ -9,13 +9,14 @@ use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\Student\ClassCatalogController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('public.landing');
+Route::get('/', [PublicController::class, 'landing'])->name('public.landing');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -65,6 +66,10 @@ Route::prefix('student')
     ->middleware(['auth', 'active', 'role:student'])
     ->group(function (): void {
         Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/classes', [ClassCatalogController::class, 'index'])->name('classes.index');
+        Route::get('/classes/{class:slug}', [ClassCatalogController::class, 'show'])->name('classes.show');
+        Route::get('/enrollments', [StudentEnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::post('/enrollments', [StudentEnrollmentController::class, 'store'])->name('enrollments.store');
     });
 
 if (app()->isLocal()) {

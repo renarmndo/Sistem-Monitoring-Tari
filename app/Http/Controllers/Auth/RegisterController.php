@@ -6,26 +6,18 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\StudentProfile;
-use App\Models\SystemSetting;
 use App\Models\User;
+use App\Services\SettingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-    public function create(): View
+    public function create(SettingService $settings): View
     {
-        $setting = SystemSetting::query()
-            ->where('key', 'allow_student_registration')
-            ->value('value');
-
-        $registrationOpen = $setting === null
-            ? true
-            : filter_var($setting, FILTER_VALIDATE_BOOLEAN);
-
         return view('auth.register', [
-            'registrationOpen' => $registrationOpen,
+            'registrationOpen' => $settings->bool('allow_student_registration', true),
         ]);
     }
 

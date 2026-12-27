@@ -285,30 +285,30 @@ resources/views/
 
 ## 8. Fase 5 — Publik & Siswa: Katalog dan Pendaftaran (Acuan: `prd.md` §4, §5.1, §5.2 F-STU-02/03, `design.md` §8.1, §8.2)
 
-- [ ] **T5.1 — `SettingService`**
+- [x] **T5.1 — `SettingService`**
   - `get(key, default)`, `bool(key)`, `all()`, `update(array, User $by)`; cache `Cache::rememberForever('system_settings')`, invalidate saat update. Share `academy_name` dll. ke semua view via `View::composer` di `AppServiceProvider`.
 
-- [ ] **T5.2 — Landing page** (`/`, ganti `welcome`)
+- [x] **T5.2 — Landing page** (`/`, ganti `welcome`)
   - Section: hero 2 kolom (headline, sub-copy, CTA `Daftar Sekarang` + `Jelajahi Kelas`), kategori Kids/Teen/Adult (nama, usia, deskripsi, jumlah kelas terbuka), katalog kelas unggulan (maks 6, status `open`), tentang & footer dari setting.
   - Filter kategori via query `?category=kids` (anchor ke section katalog). Tidak ada gradient dekoratif / ikon acak.
 
-- [ ] **T5.3 — Katalog kelas siswa** (`/student/classes`, `Home > Daftar Kelas`)
+- [x] **T5.3 — Katalog kelas siswa** (`/student/classes`, `Home > Daftar Kelas`)
   - Pill kategori (`Semua`, kategori aktif), search nama kelas/guru. Grid kartu: nama, badge kategori, guru, ringkasan jadwal, kuota `terisi / kapasitas`, status (`Dibuka`/`Penuh`/`Ditutup`), tombol `Lihat Detail`.
   - Header punya link `Status Pendaftaran` + counter pending.
   - Query: `DanceClass::with(['category','teacher','schedules'])->withCount('approvedEnrollments')`, hanya `open`/`closed` (bukan `archived`).
 
-- [ ] **T5.4 — Detail kelas siswa** (`/student/classes/{class:slug}`, `Home > Daftar Kelas > {Nama}`)
+- [x] **T5.4 — Detail kelas siswa** (`/student/classes/{class:slug}`, `Home > Daftar Kelas > {Nama}`)
   - Kiri: deskripsi, kategori, profil guru (spesialisasi, bio), tabel jadwal. Kanan: action card (sisa kuota, status) + tombol `Ajukan Pendaftaran` atau badge pengganti (`Menunggu Verifikasi` / `Sudah Terdaftar` / `Kuota Penuh` / `Pendaftaran Ditutup`).
   - Tombol membuka **modal `max-w-md`** ringkasan kelas + textarea `Catatan untuk admin` (opsional, max 500) + `[Batal] [Kirim Pendaftaran]`.
 
-- [ ] **T5.5 — `EnrollmentService::submit(User $student, DanceClass $class, ?string $note)`**
+- [x] **T5.5 — `EnrollmentService::submit(User $student, DanceClass $class, ?string $note)`**
   - Validasi: kelas `open`, belum penuh, tidak ada pending/approved aktif (cek query + andalkan unique `active_lock_key`; tangkap `UniqueConstraintViolationException` → pesan "Anda sudah memiliki pendaftaran aktif di kelas ini.").
   - Simpan `status=pending`, `active_lock_key="{student_id}:{class_id}"`. Flash: "Pendaftaran untuk kelas X berhasil dikirim dan menunggu verifikasi."
 
-- [ ] **T5.6 — Status pendaftaran siswa** (`/student/enrollments`, `Home > Daftar Kelas > Status Pendaftaran`)
+- [x] **T5.6 — Status pendaftaran siswa** (`/student/enrollments`, `Home > Daftar Kelas > Status Pendaftaran`)
   - Tabel: Kelas, Kategori, Tanggal Pengajuan, Status (badge), Keterangan. Untuk `rejected`: ringkasan alasan + tombol `Lihat Alasan` (detail modal) + tombol `Daftar Ulang` (membuka modal pendaftaran yang sama) jika kelas masih bisa didaftar.
 
-- [ ] **T5.7 — Test**: submit sukses; duplikat pending/approved ditolak; daftar ulang setelah rejected sukses; kelas penuh/ditutup ditolak; siswa tidak bisa lihat enrollment siswa lain.
+- [x] **T5.7 — Test**: submit sukses; duplikat pending/approved ditolak; daftar ulang setelah rejected sukses; kelas penuh/ditutup ditolak; siswa tidak bisa lihat enrollment siswa lain.
 
 ---
 
@@ -439,7 +439,7 @@ resources/views/
 | 2 | Autentikasi & RBAC | ☑ |
 | 3 | Design system & layout | ☑ |
 | 4 | Master data superadmin | ☑ |
-| 5 | Publik, katalog & pendaftaran siswa | ☐ |
+| 5 | Publik, katalog & pendaftaran siswa | ☑ |
 | 6 | Verifikasi pendaftaran | ☐ |
 | 7 | Kelas saya & jadwal siswa | ☐ |
 | 8 | Panel guru | ☐ |

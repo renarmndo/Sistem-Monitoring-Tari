@@ -7,8 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ScheduleRequest;
 use App\Models\DanceClass;
 use App\Models\Schedule;
-use App\Models\SystemSetting;
 use App\Services\ScheduleConflictService;
+use App\Services\SettingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -16,7 +16,8 @@ use Illuminate\View\View;
 class ScheduleController extends Controller
 {
     public function __construct(
-        private readonly ScheduleConflictService $conflictService
+        private readonly ScheduleConflictService $conflictService,
+        private readonly SettingService $settings
     ) {}
 
     public function index(Request $request): View
@@ -41,9 +42,7 @@ class ScheduleController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $activePeriod = SystemSetting::query()
-            ->where('key', 'active_period')
-            ->value('value') ?? 'Semester Ganjil 2026/2027';
+        $activePeriod = (string) $this->settings->get('active_period', 'Semester Ganjil 2026/2027');
 
         $periods = Schedule::query()
             ->select('period')

@@ -2,22 +2,14 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Models\SystemSetting;
+use App\Services\SettingService;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        $setting = SystemSetting::query()
-            ->where('key', 'allow_student_registration')
-            ->value('value');
-
-        if ($setting === null) {
-            return true;
-        }
-
-        return filter_var($setting, FILTER_VALIDATE_BOOLEAN);
+        return app(SettingService::class)->bool('allow_student_registration', true);
     }
 
     /**
