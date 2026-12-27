@@ -341,12 +341,12 @@ resources/views/
 
 ## 11. Fase 8 — Panel Guru (Acuan: `prd.md` §5.3, `design.md` §8.3)
 
-- [ ] **T8.1 — `DanceClassPolicy::viewAsTeacher`**: guru hanya kelas dengan `teacher_id = auth id`.
-- [ ] **T8.2 — Kelas Saya guru** (`/teacher/classes`): tabel Nama Kelas, Kategori, Siswa/Kapasitas, Jumlah Jadwal, aksi `Detail`.
-- [ ] **T8.3 — Detail kelas guru** (`/teacher/classes/{class:slug}`, `Home > Kelas Saya > {Nama}`): info & kuota, jadwal, tabel siswa approved (nama, usia, telepon, tanggal disetujui, nilai terakhir).
-- [ ] **T8.4 — Jadwal Mengajar** (`/teacher/schedules`): filter hari & periode; kolom hari, jam, kelas, kategori, ruangan, periode, jumlah siswa.
-- [ ] **T8.5 — Daftar Siswa** (`/teacher/students`): filter `Pilih Kelas` (hanya kelas miliknya) + search; tabel nama, kelas, usia/tanggal lahir, telepon, tanggal bergabung, nilai terakhir.
-- [ ] **T8.6 — Test**: guru A tidak bisa membuka detail kelas guru B (403); daftar siswa hanya approved dari kelasnya.
+- [x] **T8.1 — `DanceClassPolicy::viewAsTeacher`**: guru hanya kelas dengan `teacher_id = auth id`.
+- [x] **T8.2 — Kelas Saya guru** (`/teacher/classes`): tabel Nama Kelas, Kategori, Siswa/Kapasitas, Jumlah Jadwal, aksi `Detail`.
+- [x] **T8.3 — Detail kelas guru** (`/teacher/classes/{class:slug}`, `Home > Kelas Saya > {Nama}`): info & kuota, jadwal, tabel siswa approved (nama, usia, telepon, tanggal disetujui, nilai terakhir).
+- [x] **T8.4 — Jadwal Mengajar** (`/teacher/schedules`): filter hari & periode; kolom hari, jam, kelas, kategori, ruangan, periode, jumlah siswa.
+- [x] **T8.5 — Daftar Siswa** (`/teacher/students`): filter `Pilih Kelas` (hanya kelas miliknya) + search; tabel nama, kelas, usia/tanggal lahir, telepon, tanggal bergabung, nilai terakhir.
+- [x] **T8.6 — Test**: guru A tidak bisa membuka detail kelas guru B (403); daftar siswa hanya approved dari kelasnya.
 
 ---
 
@@ -442,7 +442,7 @@ resources/views/
 | 5 | Publik, katalog & pendaftaran siswa | ☑ |
 | 6 | Verifikasi pendaftaran | ☑ |
 | 7 | Kelas saya & jadwal siswa | ☑ |
-| 8 | Panel guru | ☐ |
+| 8 | Panel guru | ☑ |
 | 9 | Penilaian & evaluasi | ☐ |
 | 10 | Dashboard, profil, laporan, pengaturan | ☐ |
 | 11 | QA, polishing, serah terima | ☐ |

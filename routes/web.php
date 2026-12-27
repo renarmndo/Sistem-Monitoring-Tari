@@ -16,7 +16,10 @@ use App\Http\Controllers\Student\DashboardController as StudentDashboardControll
 use App\Http\Controllers\Student\EnrollmentController as StudentEnrollmentController;
 use App\Http\Controllers\Student\MyClassController as StudentMyClassController;
 use App\Http\Controllers\Student\ScheduleController as StudentScheduleController;
+use App\Http\Controllers\Teacher\ClassController as TeacherClassController;
 use App\Http\Controllers\Teacher\DashboardController as TeacherDashboardController;
+use App\Http\Controllers\Teacher\ScheduleController as TeacherScheduleController;
+use App\Http\Controllers\Teacher\StudentController as TeacherStudentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'landing'])->name('public.landing');
@@ -66,6 +69,10 @@ Route::prefix('teacher')
     ->middleware(['auth', 'active', 'role:teacher'])
     ->group(function (): void {
         Route::get('/dashboard', [TeacherDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/classes', [TeacherClassController::class, 'index'])->name('classes.index');
+        Route::get('/classes/{class:slug}', [TeacherClassController::class, 'show'])->name('classes.show');
+        Route::get('/schedules', [TeacherScheduleController::class, 'index'])->name('schedules.index');
+        Route::get('/students', [TeacherStudentController::class, 'index'])->name('students.index');
     });
 
 Route::prefix('student')
