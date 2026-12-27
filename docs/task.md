@@ -173,26 +173,26 @@ resources/views/
 
 ## 5. Fase 2 — Autentikasi & RBAC (Acuan: `prd.md` §2, §5.1 F-PUB-02/03)
 
-- [ ] **T2.1 — Middleware role & status aktif**
+- [x] **T2.1 — Middleware role & status aktif**
   - `EnsureUserHasRole` (`role:superadmin,teacher`) → `abort(403)` jika tidak cocok.
   - `EnsureUserIsActive` (`active`) → jika `is_active=false`: logout, invalidate session, redirect `/login` dengan error "Akun Anda sedang dinonaktifkan. Hubungi administrator."
   - Daftarkan alias di `bootstrap/app.php` → `$middleware->alias([...])`. Atur `redirectGuestsTo('/login')` dan `redirectUsersTo(fn) => dashboard sesuai role`.
 
-- [ ] **T2.2 — Login & logout**
+- [x] **T2.2 — Login & logout**
   - `GET/POST /login` (`LoginController`), FormRequest `LoginRequest` (email, password, remember) + rate limit 5x/menit per email+IP.
   - Tolak user `is_active=false` dengan pesan di atas. Setelah sukses: `session()->regenerate()` lalu redirect ke `UserRole::dashboardRoute()`.
   - `POST /logout`: logout, invalidate, regenerate token, redirect `/`.
 
-- [ ] **T2.3 — Registrasi siswa**
+- [x] **T2.3 — Registrasi siswa**
   - `GET/POST /register`; jika setting `allow_student_registration = '0'` → tampilkan pesan "Registrasi siswa sedang ditutup" dan form tidak dirender (POST → 403).
   - Field: `name` (max 100), `email` (unique), `phone` (regex 10–15 digit), `date_of_birth` (date, before:today), `password` (min 8, confirmed).
   - Dalam `DB::transaction`: buat `User` role `student` + `StudentProfile`.
   - Redirect ke `/login` dengan flash `success`: "Registrasi berhasil, silakan login menggunakan akun Anda." (**tidak** auto-login, sesuai PRD).
 
-- [ ] **T2.4 — Kerangka route per role**
+- [x] **T2.4 — Kerangka route per role**
   - Tulis grup route di `routes/web.php` sesuai Bagian 1.2 dengan placeholder dashboard (view sederhana) untuk ketiga role, agar redirect pasca-login bisa diuji.
 
-- [ ] **T2.5 — Test auth** (`tests/Feature/Auth/`)
+- [x] **T2.5 — Test auth** (`tests/Feature/Auth/`)
   - Registrasi sukses membuat user+profil & redirect login; email duplikat ditolak; registrasi ditutup → 403.
   - Login tiap role redirect ke dashboard yang benar; user nonaktif ditolak; kredensial salah → error.
   - Siswa akses `/admin/dashboard` → 403; guru akses `/student/dashboard` → 403; guest → redirect `/login`.
@@ -436,7 +436,7 @@ resources/views/
 | :--- | :--- | :---: |
 | 0 | Persiapan proyek | ☑ |
 | 1 | Fondasi database | ☑ |
-| 2 | Autentikasi & RBAC | ☐ |
+| 2 | Autentikasi & RBAC | ☑ |
 | 3 | Design system & layout | ☐ |
 | 4 | Master data superadmin | ☐ |
 | 5 | Publik, katalog & pendaftaran siswa | ☐ |
