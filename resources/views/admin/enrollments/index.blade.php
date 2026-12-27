@@ -104,19 +104,20 @@
 
             @if ($enrollments->isEmpty())
                 <tr>
-                    <td colspan="6">
+                    <td colspan="7">
                         <x-empty-state message="Tidak ada data pendaftaran untuk filter saat ini." />
                     </td>
                 </tr>
             @else
                 <x-slot:head>
                     <tr>
+                        <th class="px-4 py-2.5 w-12">No</th>
                         <th class="px-4 py-2.5">Tanggal</th>
                         <th class="px-4 py-2.5">Siswa</th>
                         <th class="px-4 py-2.5">Kelas &amp; Kategori</th>
                         <th class="px-4 py-2.5 text-right">Sisa Kuota</th>
                         <th class="px-4 py-2.5">Status</th>
-                        <th class="px-4 py-2.5 text-right">Aksi</th>
+                        <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                     </tr>
                 </x-slot:head>
 
@@ -154,6 +155,7 @@
                         ];
                     @endphp
                     <tr class="hover:bg-[#FAFAFA]">
+                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($enrollments->firstItem() ?? 1) + $loop->index }}</td>
                         <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">
                             {{ $enrollment->created_at?->format('d/m/Y H:i') }}
                         </td>
@@ -181,19 +183,15 @@
                                 {{ $enrollment->status->label() }}
                             </x-badge>
                         </td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                            @if ($enrollment->status === EnrollmentStatus::Pending)
-                                <x-button variant="success" size="sm" @click="openApprove({{ Js::from($approvePayload) }})">
-                                    Setujui
-                                </x-button>
-                                <x-button variant="danger-outline" size="sm" @click="openReject({{ Js::from($rejectPayload) }})">
-                                    Tolak
-                                </x-button>
-                            @else
-                                <x-button variant="secondary" size="sm" @click="openDetail({{ Js::from($detailPayload) }})">
-                                    Detail
-                                </x-button>
-                            @endif
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <x-action-menu :label="'Aksi pendaftaran '.($student?->name ?? '')">
+                                @if ($enrollment->status === EnrollmentStatus::Pending)
+                                    <x-action-item variant="success" @click="openApprove({{ Js::from($approvePayload) }})">Setujui Pendaftaran</x-action-item>
+                                    <x-action-item variant="danger" @click="openReject({{ Js::from($rejectPayload) }})">Tolak Pendaftaran</x-action-item>
+                                @else
+                                    <x-action-item @click="openDetail({{ Js::from($detailPayload) }})">Lihat Detail</x-action-item>
+                                @endif
+                            </x-action-menu>
                         </td>
                     </tr>
                 @endforeach

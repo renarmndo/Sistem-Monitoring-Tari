@@ -52,7 +52,7 @@ class EnrollmentController extends Controller
                 });
             })
             ->latest()
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         $rawCounts = Enrollment::query()

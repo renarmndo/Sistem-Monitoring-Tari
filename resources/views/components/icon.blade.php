@@ -124,4 +124,12 @@
             <line x1="21" x2="9" y1="12" y2="12" />
         </svg>
         @break
+
+    @case('more-vertical')
+        <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="1.25" fill="currentColor" />
+            <circle cx="12" cy="12" r="1.25" fill="currentColor" />
+            <circle cx="12" cy="19" r="1.25" fill="currentColor" />
+        </svg>
+        @break
 @endswitch

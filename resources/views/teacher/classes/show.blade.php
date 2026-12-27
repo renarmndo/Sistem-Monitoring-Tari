@@ -11,7 +11,7 @@
         description="Informasi kelas, jadwal mengajar, dan daftar siswa aktif."
     />
 
-    <div class="space-y-6">
+    <div class="space-y-5">
         {{-- Ringkasan Info Kelas --}}
         <x-card title="Informasi Kelas">
             <dl class="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
@@ -59,6 +59,7 @@
                     <table class="min-w-full divide-y divide-line text-left">
                         <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                             <tr>
+                                <th class="px-4 py-2.5 w-12">No</th>
                                 <th class="px-4 py-2.5">Hari</th>
                                 <th class="px-4 py-2.5">Jam</th>
                                 <th class="px-4 py-2.5">Ruangan</th>
@@ -68,6 +69,7 @@
                         <tbody class="divide-y divide-line text-sm">
                             @foreach ($danceClass->schedules as $schedule)
                                 <tr class="hover:bg-[#FAFAFA]">
+                                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                     <td class="px-4 py-3 font-medium text-ink">{{ $schedule->day_of_week->label() }}</td>
                                     <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">{{ $schedule->time_range }}</td>
                                     <td class="px-4 py-3 text-ink">{{ $schedule->room }}</td>
@@ -89,6 +91,7 @@
                     <table class="min-w-full divide-y divide-line text-left">
                         <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                             <tr>
+                                <th class="px-4 py-2.5 w-12">No</th>
                                 <th class="px-4 py-2.5">Nama Siswa</th>
                                 <th class="px-4 py-2.5">Usia / Tanggal Lahir</th>
                                 <th class="px-4 py-2.5">Telepon</th>
@@ -104,6 +107,7 @@
                                     $latestAssessment = $enrollment->assessments->first();
                                 @endphp
                                 <tr class="hover:bg-[#FAFAFA]">
+                                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($enrollments->firstItem() ?? 1) + $loop->index }}</td>
                                     <td class="px-4 py-3">
                                         <p class="font-medium text-ink">{{ $student?->name ?? '-' }}</p>
                                         <p class="mt-0.5 text-xs text-ink-3">{{ $student?->email ?? '-' }}</p>

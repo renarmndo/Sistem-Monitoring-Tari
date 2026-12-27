@@ -57,7 +57,7 @@ class AssessmentController extends Controller
             ])
             ->orderByDesc('assessment_date')
             ->orderByDesc('id')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('student.assessments.index', [

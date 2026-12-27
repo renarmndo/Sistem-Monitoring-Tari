@@ -28,13 +28,15 @@ class DanceClassController extends Controller
             ->when($request->filled('teacher_id'), fn ($query) => $query->where('teacher_id', $request->query('teacher_id')))
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->query('status')))
             ->orderBy('name')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('admin.classes.index', [
             'classes' => $classes,
             'categories' => Category::query()->orderBy('name')->pluck('name', 'id'),
+            'activeCategories' => Category::query()->active()->orderBy('name')->pluck('name', 'id'),
             'teachers' => User::query()->role(UserRole::Teacher)->orderBy('name')->pluck('name', 'id'),
+            'activeTeachers' => User::query()->role(UserRole::Teacher)->active()->orderBy('name')->pluck('name', 'id'),
             'statuses' => ClassStatus::cases(),
         ]);
     }

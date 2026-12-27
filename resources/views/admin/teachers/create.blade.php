@@ -6,12 +6,13 @@
         ['label' => 'Tambah Guru'],
     ]"
 >
-    <x-page-header
-        title="Tambah Guru"
-        description="Buat akun guru baru untuk ditugaskan pada kelas tari."
-    />
+    <div class="mx-auto max-w-3xl">
+        <x-page-header
+            title="Tambah Guru"
+            description="Buat akun guru baru untuk ditugaskan pada kelas tari."
+        />
 
-    <x-card class="max-w-2xl">
+        <x-card>
         <form method="POST" action="{{ route('admin.teachers.store') }}" class="space-y-4">
             @csrf
 
@@ -52,5 +53,6 @@
                 <x-button type="submit" variant="primary">Simpan Guru</x-button>
             </div>
         </form>
-    </x-card>
+        </x-card>
+    </div>
 </x-layouts.app>

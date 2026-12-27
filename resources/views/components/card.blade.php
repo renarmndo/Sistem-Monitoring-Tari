@@ -4,9 +4,9 @@
     'padded' => true,
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-surface border border-line rounded-lg']) }}>
+<div {{ $attributes->merge(['class' => 'flex flex-col rounded-lg border border-line bg-surface']) }}>
     @if ($title || isset($header) || isset($actions))
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
+        <div class="flex min-h-[56px] flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
             <div>
                 @if (isset($header))
                     {{ $header }}
@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <div @class(['p-4 sm:p-5' => $padded])>
+    <div @class(['flex-1', 'p-4 sm:p-5' => $padded])>
         {{ $slot }}
     </div>
 </div>

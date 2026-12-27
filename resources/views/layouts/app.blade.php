@@ -70,9 +70,17 @@
             {{-- Brand Header --}}
             <div class="flex h-14 shrink-0 items-center justify-between border-b border-line px-3">
                 <a href="{{ $user ? route($user->role->dashboardRoute()) : route('public.landing') }}" class="flex items-center gap-2 min-w-0">
-                    <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold text-white">
-                        {{ strtoupper(mb_substr($academyName, 0, 2)) }}
-                    </span>
+                    @if (! empty($academySettings['academy_logo']))
+                        <img
+                            src="{{ asset('storage/'.$academySettings['academy_logo']) }}"
+                            alt="{{ $academyName }}"
+                            class="h-7 w-7 shrink-0 rounded-md border border-line object-cover"
+                        >
+                    @else
+                        <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold text-white">
+                            {{ strtoupper(mb_substr($academyName, 0, 2)) }}
+                        </span>
+                    @endif
                     <span class="truncate text-sm font-semibold text-ink">{{ $academyName }}</span>
                 </a>
 
@@ -164,7 +172,7 @@
         >
             {{-- Sticky Topbar --}}
             <header
-                class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface px-4 lg:px-6"
+                class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface px-3 sm:px-4 lg:px-5"
                 data-print-hide
             >
                 <div class="flex items-center min-w-0">
@@ -237,7 +245,7 @@
             <x-toast />
 
             {{-- Main Content --}}
-            <main class="px-4 py-5 lg:px-6">
+            <main class="w-full px-3 py-4 sm:px-4 lg:px-5">
                 {{ $slot }}
             </main>
         </div>

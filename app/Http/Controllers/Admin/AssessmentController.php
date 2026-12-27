@@ -53,7 +53,7 @@ class AssessmentController extends Controller
             })
             ->orderByDesc('assessment_date')
             ->orderByDesc('id')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         $activePeriod = (string) $this->settings->get('active_period', 'Semester Ganjil 2026/2027');

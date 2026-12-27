@@ -27,7 +27,7 @@
             </x-empty-state>
         </x-card>
     @else
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($enrollments as $enrollment)
                 @php
                     $class = $enrollment->danceClass;
@@ -35,7 +35,7 @@
                         ? route('student.assessments.index', ['dance_class_id' => $class->id])
                         : '#';
                 @endphp
-                <article class="flex flex-col justify-between rounded-lg border border-line bg-surface p-5">
+                <article class="flex h-full flex-col justify-between rounded-lg border border-line bg-surface p-5">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             @if ($class->category)

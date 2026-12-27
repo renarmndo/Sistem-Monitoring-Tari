@@ -5,12 +5,15 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DanceClassController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnrollmentController as AdminEnrollmentController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Admin\ScheduleController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\Student\AssessmentController as StudentAssessmentController;
 use App\Http\Controllers\Student\ClassCatalogController;
@@ -38,6 +41,12 @@ Route::middleware('guest')->group(function (): void {
 Route::post('/logout', LogoutController::class)
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware(['auth', 'active'])->group(function (): void {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
 
 Route::prefix('admin')
     ->name('admin.')
@@ -68,6 +77,12 @@ Route::prefix('admin')
 
         Route::get('/assessments/classes/{class}/students', [AdminAssessmentController::class, 'students'])->name('assessments.students');
         Route::resource('assessments', AdminAssessmentController::class)->only(['index', 'store', 'update', 'destroy']);
+
+        Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export', [AdminReportController::class, 'export'])->name('reports.export');
+
+        Route::get('/settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [AdminSettingController::class, 'update'])->name('settings.update');
     });
 
 Route::prefix('teacher')
@@ -97,7 +112,3 @@ Route::prefix('student')
         Route::get('/schedules', [StudentScheduleController::class, 'index'])->name('schedules.index');
         Route::get('/assessments', [StudentAssessmentController::class, 'index'])->name('assessments.index');
     });
-
-if (app()->isLocal()) {
-    Route::get('/dev/ui', fn () => view('dev.ui'))->name('dev.ui');
-}

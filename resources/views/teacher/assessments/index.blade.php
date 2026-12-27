@@ -111,17 +111,18 @@
 
                 @if (! $enrollments || $enrollments->isEmpty())
                     <tr>
-                        <td colspan="4">
+                        <td colspan="5">
                             <x-empty-state message="Belum ada siswa aktif (disetujui) pada kelas ini." />
                         </td>
                     </tr>
                 @else
                     <x-slot:head>
                         <tr>
+                            <th class="px-4 py-2.5 w-12">No</th>
                             <th class="px-4 py-2.5">Nama Siswa</th>
                             <th class="px-4 py-2.5 text-right">Nilai &amp; Predikat</th>
                             <th class="px-4 py-2.5">Ringkasan Evaluasi</th>
-                            <th class="px-4 py-2.5 text-right">Aksi</th>
+                            <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                         </tr>
                     </x-slot:head>
 
@@ -145,6 +146,7 @@
                             ] : null;
                         @endphp
                         <tr class="hover:bg-[#FAFAFA]">
+                            <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($enrollments->firstItem() ?? 1) + $loop->index }}</td>
                             <td class="px-4 py-3">
                                 <p class="font-medium text-ink">{{ $enrollment->student?->name ?? '-' }}</p>
                                 <p class="mt-0.5 text-xs text-ink-3">{{ $enrollment->student?->email ?? '-' }}</p>
@@ -169,15 +171,17 @@
                                     <span class="text-xs text-ink-3">Belum dinilai pada periode ini</span>
                                 @endif
                             </td>
-                            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                                @if ($latest && $editPayload)
-                                    <x-button variant="secondary" size="sm" @click="openEdit({{ Js::from($editPayload) }})">
-                                        {{ $canGrade ? 'Edit Nilai' : 'Edit Evaluasi' }}
-                                    </x-button>
-                                @endif
-                                <x-button variant="primary" size="sm" @click="openCreate({{ Js::from($createPayload) }})">
-                                    {{ $canGrade ? 'Beri Nilai' : 'Beri Evaluasi' }}
-                                </x-button>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <x-action-menu :label="'Aksi penilaian '.($enrollment->student?->name ?? '')">
+                                    <x-action-item variant="brand" @click="openCreate({{ Js::from($createPayload) }})">
+                                        {{ $canGrade ? 'Beri Nilai Baru' : 'Beri Evaluasi Baru' }}
+                                    </x-action-item>
+                                    @if ($latest && $editPayload)
+                                        <x-action-item @click="openEdit({{ Js::from($editPayload) }})">
+                                            {{ $canGrade ? 'Edit Nilai Terakhir' : 'Edit Evaluasi Terakhir' }}
+                                        </x-action-item>
+                                    @endif
+                                </x-action-menu>
                             </td>
                         </tr>
                     @endforeach

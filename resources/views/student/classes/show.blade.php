@@ -22,7 +22,7 @@
         :description="$danceClass->category ? 'Kategori '.$danceClass->category->name.($danceClass->category->age_range ? ' ('.$danceClass->category->age_range.')' : '') : null"
     />
 
-    <div class="grid gap-6 lg:grid-cols-3 lg:items-start">
+    <div class="grid gap-5 lg:grid-cols-3 lg:items-start">
         {{-- Left Column: Detail, Teacher, Schedules --}}
         <div class="space-y-5 lg:col-span-2">
             <x-card title="Deskripsi Kelas">
@@ -49,6 +49,7 @@
                         <table class="min-w-full divide-y divide-line text-left">
                             <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                                 <tr>
+                                    <th class="px-4 py-2.5 w-12">No</th>
                                     <th class="px-4 py-2.5">Hari</th>
                                     <th class="px-4 py-2.5">Jam</th>
                                     <th class="px-4 py-2.5">Ruangan</th>
@@ -58,6 +59,7 @@
                             <tbody class="divide-y divide-line text-sm">
                                 @foreach ($danceClass->schedules as $schedule)
                                     <tr>
+                                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                         <td class="px-4 py-3 font-medium text-ink">{{ $schedule->day_of_week->label() }}</td>
                                         <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">{{ $schedule->time_range }}</td>
                                         <td class="px-4 py-3 text-ink">{{ $schedule->room }}</td>

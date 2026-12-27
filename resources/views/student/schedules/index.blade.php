@@ -12,7 +12,7 @@
 
     @if ($hasApprovedClasses)
         <div class="mb-5 rounded-lg border border-line bg-surface p-4">
-            <x-filter-bar :action="route('student.schedules.index')" :hide-search="true">
+            <x-filter-bar :action="route('student.schedules.index')" :hide-search="true" :show-per-page="false">
                 <select name="dance_class_id" class="h-9 rounded-md border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15">
                     <option value="">Semua kelas saya</option>
                     @foreach ($myClasses as $id => $name)
@@ -56,6 +56,7 @@
                         <table class="min-w-full divide-y divide-line text-left">
                             <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                                 <tr>
+                                    <th class="px-4 py-2.5 w-12">No</th>
                                     <th class="px-4 py-2.5 w-36">Jam</th>
                                     <th class="px-4 py-2.5">Kelas</th>
                                     <th class="px-4 py-2.5">Guru Pengajar</th>
@@ -66,6 +67,7 @@
                             <tbody class="divide-y divide-line text-sm">
                                 @foreach ($group['items'] as $schedule)
                                     <tr class="hover:bg-[#FAFAFA]">
+                                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                         <td class="px-4 py-3 font-medium text-ink tabular-nums whitespace-nowrap">
                                             {{ $schedule->time_range }}
                                         </td>

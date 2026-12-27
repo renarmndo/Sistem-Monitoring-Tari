@@ -31,9 +31,17 @@
     >
         <div class="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between gap-3 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
             <a href="{{ route('public.landing') }}" class="group flex items-center gap-2.5 min-w-0">
-                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold tracking-wide text-white transition-transform duration-200 group-hover:scale-[1.04]">
-                    {{ strtoupper(mb_substr($academyName, 0, 2)) }}
-                </span>
+                @if (! empty($academySettings['academy_logo']))
+                    <img
+                        src="{{ asset('storage/'.$academySettings['academy_logo']) }}"
+                        alt="{{ $academyName }}"
+                        class="h-8 w-8 shrink-0 rounded-md border border-line object-cover transition-transform duration-200 group-hover:scale-[1.04]"
+                    >
+                @else
+                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold tracking-wide text-white transition-transform duration-200 group-hover:scale-[1.04]">
+                        {{ strtoupper(mb_substr($academyName, 0, 2)) }}
+                    </span>
+                @endif
                 <span class="truncate text-sm font-semibold text-ink sm:text-base">{{ $academyName }}</span>
             </a>
 

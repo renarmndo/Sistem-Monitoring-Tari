@@ -31,13 +31,14 @@
 
         @if ($schedules->isEmpty())
             <tr>
-                <td colspan="7">
+                <td colspan="8">
                     <x-empty-state message="Belum ada jadwal mengajar yang sesuai filter." />
                 </td>
             </tr>
         @else
             <x-slot:head>
                 <tr>
+                    <th class="px-4 py-2.5 w-12">No</th>
                     <th class="px-4 py-2.5">Hari</th>
                     <th class="px-4 py-2.5">Jam</th>
                     <th class="px-4 py-2.5">Kelas</th>
@@ -50,6 +51,7 @@
 
             @foreach ($schedules as $schedule)
                 <tr class="hover:bg-[#FAFAFA]">
+                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($schedules->firstItem() ?? 1) + $loop->index }}</td>
                     <td class="px-4 py-3 font-medium text-ink">{{ $schedule->day_of_week->label() }}</td>
                     <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">{{ $schedule->time_range }}</td>
                     <td class="px-4 py-3 font-medium text-ink">

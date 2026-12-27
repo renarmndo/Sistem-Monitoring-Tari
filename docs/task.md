@@ -373,25 +373,25 @@ resources/views/
 
 ## 13. Fase 10 — Dashboard, Profil, Laporan & Pengaturan
 
-- [ ] **T10.1 — Dashboard Superadmin** (`prd.md` F-ADM-01): 4 KPI (`Total Siswa`, `Total Guru`, `Kelas Aktif`, `Pendaftaran Menunggu`), panel 5 pending terbaru (aksi `Setujui`/`Tolak` modal yang sama dengan T6.3 — ekstrak ke partial), panel kapasitas per kategori (terisi/kapasitas).
-- [ ] **T10.2 — Dashboard Guru** (F-TCH-01): KPI `Kelas Diampu`, `Total Siswa Aktif`, `Sesi Mengajar Minggu Ini`; jadwal hari ini/terdekat; daftar kelas + rasio kapasitas.
-- [ ] **T10.3 — Dashboard Siswa** (F-STU-01): KPI `Kelas Aktif`, `Pendaftaran Menunggu`, `Evaluasi Diterima`; jadwal terdekat (urut dari hari ini); status pendaftaran terbaru; evaluasi terbaru.
-- [ ] **T10.4 — Profil Saya** (`/profile`, semua role, `Home > Profil Saya`): card *Informasi Pribadi* (nama, telepon, avatar upload `image|max:2048` ke disk `public`; siswa: tanggal lahir & alamat; guru: spesialisasi & bio; email read-only) + card *Keamanan Akun* (password lama, baru, konfirmasi). Jalankan `php artisan storage:link`.
-- [ ] **T10.5 — Laporan** (`/admin/reports?tab=...`): 5 tab (`Data Siswa`, `Data Guru`, `Kelas & Pendaftaran`, `Jadwal Pembelajaran`, `Nilai & Evaluasi`), filter periode/kategori/kelas, tombol `Cetak` (`window.print()`, elemen non-laporan pakai `data-print-hide`, header cetak berisi nama akademi & filter) dan `Export CSV` (`StreamedResponse`, kolom sama dengan tabel, BOM UTF-8 agar rapi di Excel).
-- [ ] **T10.6 — Pengaturan Sistem** (`/admin/settings`, `max-w-2xl`): 3 card (*Identitas Akademi*, *Operasional*, *Kebijakan Akses* dengan toggle + teks dampak), upload logo, tombol `Simpan Pengaturan` → `SettingService::update()` (isi `updated_by`, invalidate cache).
-- [ ] **T10.7 — Test**: angka KPI benar terhadap data factory; CSV terunduh dengan header benar; update setting mengubah perilaku (`allow_student_registration=0` menutup register, `allow_teacher_grading=0` mengunci skor guru); ubah password butuh password lama benar.
+- [x] **T10.1 — Dashboard Superadmin** (`prd.md` F-ADM-01): 4 KPI (`Total Siswa`, `Total Guru`, `Kelas Aktif`, `Pendaftaran Menunggu`), panel 5 pending terbaru (aksi `Setujui`/`Tolak` modal yang sama dengan T6.3 — ekstrak ke partial), panel kapasitas per kategori (terisi/kapasitas).
+- [x] **T10.2 — Dashboard Guru** (F-TCH-01): KPI `Kelas Diampu`, `Total Siswa Aktif`, `Sesi Mengajar Minggu Ini`; jadwal hari ini/terdekat; daftar kelas + rasio kapasitas.
+- [x] **T10.3 — Dashboard Siswa** (F-STU-01): KPI `Kelas Aktif`, `Pendaftaran Menunggu`, `Evaluasi Diterima`; jadwal terdekat (urut dari hari ini); status pendaftaran terbaru; evaluasi terbaru.
+- [x] **T10.4 — Profil Saya** (`/profile`, semua role, `Home > Profil Saya`): card *Informasi Pribadi* (nama, telepon, avatar upload `image|max:2048` ke disk `public`; siswa: tanggal lahir & alamat; guru: spesialisasi & bio; email read-only) + card *Keamanan Akun* (password lama, baru, konfirmasi). Jalankan `php artisan storage:link`.
+- [x] **T10.5 — Laporan** (`/admin/reports?tab=...`): 5 tab (`Data Siswa`, `Data Guru`, `Kelas & Pendaftaran`, `Jadwal Pembelajaran`, `Nilai & Evaluasi`), filter periode/kategori/kelas, tombol `Cetak` (`window.print()`, elemen non-laporan pakai `data-print-hide`, header cetak berisi nama akademi & filter) dan `Export CSV` (`StreamedResponse`, kolom sama dengan tabel, BOM UTF-8 agar rapi di Excel).
+- [x] **T10.6 — Pengaturan Sistem** (`/admin/settings`, `max-w-2xl`): 3 card (*Identitas Akademi*, *Operasional*, *Kebijakan Akses* dengan toggle + teks dampak), upload logo, tombol `Simpan Pengaturan` → `SettingService::update()` (isi `updated_by`, invalidate cache).
+- [x] **T10.7 — Test**: angka KPI benar terhadap data factory; CSV terunduh dengan header benar; update setting mengubah perilaku (`allow_student_registration=0` menutup register, `allow_teacher_grading=0` mengunci skor guru); ubah password butuh password lama benar.
 
 ---
 
 ## 14. Fase 11 — QA End-to-End, Polishing & Serah Terima
 
-- [ ] **T11.1 — Skenario E2E feature test** (`tests/Feature/EndToEndFlowTest.php`) mengikuti `prd.md §4.1`:
+- [x] **T11.1 — Skenario E2E feature test** (`tests/Feature/EndToEndFlowTest.php`) mengikuti `prd.md §4.1`:
   admin buat kategori/guru/kelas/jadwal → siswa register → login → ajukan → admin approve → kelas muncul di siswa & guru → guru input nilai → admin koreksi → siswa melihat nilai → laporan memuat data tersebut.
-- [ ] **T11.2 — Audit UI terhadap checklist `design.md §10`** di setiap halaman: padding sidebar `px-2`/`px-2.5 py-2`, hamburger desktop+mobile, **zero tombol kembali**, zero ikon dekoratif, semua tombol pakai `<x-button>`, semua modal sesuai matriks, `tabular-nums` di angka, print laporan bersih. Cari pelanggaran: `grep -ri "kembali" resources/views` harus kosong (kecuali teks non-tombol).
-- [ ] **T11.3 — Audit keamanan & performa**: semua route panel di bawah middleware benar (`php artisan route:list`), semua form punya `@csrf` & method spoofing, tidak ada N+1 (aktifkan `Model::preventLazyLoading(! app()->isProduction())` di `AppServiceProvider` dan pastikan semua halaman tetap jalan), mass-assignment aman.
-- [ ] **T11.4 — Responsif**: cek 375px, 768px, 1280px untuk semua halaman utama.
-- [ ] **T11.5 — Bersih-bersih**: hapus `welcome.blade.php`, nonaktifkan `/dev/ui`, hapus `tests/*/ExampleTest.php`, `vendor/bin/pint`, `php artisan test` hijau total, `npm run build` sukses.
-- [ ] **T11.6 — README**: cara setup (`composer setup`, buat DB, `php artisan migrate:fresh --seed`, `composer dev`), daftar akun demo (admin/guru/siswa + password), ringkasan fitur per role, link ke dokumen `docs/`.
+- [x] **T11.2 — Audit UI terhadap checklist `design.md §10`** di setiap halaman: padding sidebar `px-2`/`px-2.5 py-2`, hamburger desktop+mobile, **zero tombol kembali**, zero ikon dekoratif, semua tombol pakai `<x-button>`, semua modal sesuai matriks, `tabular-nums` di angka, print laporan bersih. Cari pelanggaran: `grep -ri "kembali" resources/views` harus kosong (kecuali teks non-tombol).
+- [x] **T11.3 — Audit keamanan & performa**: semua route panel di bawah middleware benar (`php artisan route:list`), semua form punya `@csrf` & method spoofing, tidak ada N+1 (aktifkan `Model::preventLazyLoading(! app()->isProduction())` di `AppServiceProvider` dan pastikan semua halaman tetap jalan), mass-assignment aman.
+- [x] **T11.4 — Responsif**: cek 375px, 768px, 1280px untuk semua halaman utama.
+- [x] **T11.5 — Bersih-bersih**: hapus `welcome.blade.php`, nonaktifkan `/dev/ui`, hapus `tests/*/ExampleTest.php`, `vendor/bin/pint`, `php artisan test` hijau total, `npm run build` sukses.
+- [x] **T11.6 — README**: cara setup (`composer setup`, buat DB, `php artisan migrate:fresh --seed`, `composer dev`), daftar akun demo (admin/guru/siswa + password), ringkasan fitur per role, link ke dokumen `docs/`.
 
 ---
 
@@ -444,8 +444,8 @@ resources/views/
 | 7 | Kelas saya & jadwal siswa | ☑ |
 | 8 | Panel guru | ☑ |
 | 9 | Penilaian & evaluasi | ☑ |
-| 10 | Dashboard, profil, laporan, pengaturan | ☐ |
-| 11 | QA, polishing, serah terima | ☐ |
+| 10 | Dashboard, profil, laporan, pengaturan | ☑ |
+| 11 | QA, polishing, serah terima | ☑ |
 
 ---
 

@@ -2,7 +2,7 @@
 
 <div {{ $attributes->merge(['class' => 'bg-surface border border-line rounded-lg overflow-hidden']) }}>
     @isset($toolbar)
-        <div class="border-b border-line px-4 py-3" data-print-hide>
+        <div class="border-b border-line bg-[#FCFCFD] px-4 py-3" data-print-hide>
             {{ $toolbar }}
         </div>
     @endisset
@@ -22,7 +22,7 @@
     </div>
 
     @isset($footer)
-        <div class="border-t border-line px-4 py-3" data-print-hide>
+        <div class="border-t border-line bg-[#FCFCFD] px-4 py-3" data-print-hide>
             {{ $footer }}
         </div>
     @endisset

@@ -103,7 +103,7 @@
 
             @if ($schedules->isEmpty())
                 <tr>
-                    <td colspan="7">
+                    <td colspan="8">
                         <x-empty-state message="Belum ada jadwal pembelajaran yang sesuai filter.">
                             <x-slot:action>
                                 <x-button variant="primary" @click="openCreate()">Tambah Jadwal</x-button>
@@ -114,13 +114,14 @@
             @else
                 <x-slot:head>
                     <tr>
+                        <th class="px-4 py-2.5 w-12">No</th>
                         <th class="px-4 py-2.5">Hari</th>
                         <th class="px-4 py-2.5">Jam</th>
                         <th class="px-4 py-2.5">Kelas</th>
                         <th class="px-4 py-2.5">Guru Pengajar</th>
                         <th class="px-4 py-2.5">Ruangan</th>
                         <th class="px-4 py-2.5">Periode</th>
-                        <th class="px-4 py-2.5 text-right">Aksi</th>
+                        <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                     </tr>
                 </x-slot:head>
 
@@ -138,6 +139,7 @@
                         ];
                     @endphp
                     <tr class="hover:bg-[#FAFAFA]">
+                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($schedules->firstItem() ?? 1) + $loop->index }}</td>
                         <td class="px-4 py-3 font-medium text-ink">{{ $schedule->day_of_week->label() }}</td>
                         <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">{{ $schedule->time_range }}</td>
                         <td class="px-4 py-3">
@@ -149,21 +151,12 @@
                         <td class="px-4 py-3 text-ink-2">{{ $schedule->danceClass?->teacher?->name ?? '-' }}</td>
                         <td class="px-4 py-3 text-ink">{{ $schedule->room }}</td>
                         <td class="px-4 py-3 text-ink-2">{{ $schedule->period }}</td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                            <x-button
-                                variant="secondary"
-                                size="sm"
-                                @click="openEdit({{ Js::from($schedulePayload) }})"
-                            >
-                                Edit
-                            </x-button>
-                            <x-button
-                                variant="danger-outline"
-                                size="sm"
-                                @click="$dispatch('open-modal', 'delete-schedule-{{ $schedule->id }}')"
-                            >
-                                Hapus
-                            </x-button>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <x-action-menu :label="'Aksi jadwal '.($schedule->danceClass?->name ?? '')">
+                                <x-action-item @click="openEdit({{ Js::from($schedulePayload) }})">Edit Jadwal</x-action-item>
+                                <div class="my-1 border-t border-line"></div>
+                                <x-action-item variant="danger" @click="$dispatch('open-modal', 'delete-schedule-{{ $schedule->id }}')">Hapus Jadwal</x-action-item>
+                            </x-action-menu>
                         </td>
                     </tr>
                 @endforeach

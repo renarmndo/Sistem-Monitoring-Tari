@@ -1,3 +1,7 @@
+@php
+    $hasEditErrors = $errors->isNotEmpty() && old('modal_context') === 'student_show_edit';
+@endphp
+
 <x-layouts.app
     :title="$student->name"
     :breadcrumbs="[
@@ -6,16 +10,17 @@
         ['label' => $student->name],
     ]"
 >
-    <x-page-header
-        :title="$student->name"
-        description="Detail biodata, kelas aktif, riwayat pendaftaran, dan hasil penilaian siswa."
-    >
-        <x-slot:actions>
-            <x-button :href="route('admin.students.edit', $student)" variant="secondary">Edit Siswa</x-button>
-        </x-slot:actions>
-    </x-page-header>
+    <div x-data>
+        <x-page-header
+            :title="$student->name"
+            description="Detail biodata, kelas aktif, riwayat pendaftaran, dan hasil penilaian siswa."
+        >
+            <x-slot:actions>
+                <x-button variant="secondary" @click="$dispatch('open-modal', 'edit-student-detail-modal')">Edit Siswa</x-button>
+            </x-slot:actions>
+        </x-page-header>
 
-    <div class="space-y-6">
+    <div class="space-y-5">
         {{-- Biodata --}}
         <x-card title="Biodata Siswa">
             <dl class="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
@@ -61,6 +66,7 @@
                     <table class="min-w-full divide-y divide-line text-left">
                         <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                             <tr>
+                                <th class="px-4 py-2.5 w-12">No</th>
                                 <th class="px-4 py-2.5">Nama Kelas</th>
                                 <th class="px-4 py-2.5">Kategori</th>
                                 <th class="px-4 py-2.5">Guru Pengajar</th>
@@ -70,6 +76,7 @@
                         <tbody class="divide-y divide-line text-sm">
                             @foreach ($activeEnrollments as $enrollment)
                                 <tr>
+                                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                     <td class="px-4 py-3 font-medium text-ink">{{ $enrollment->danceClass?->name ?? '-' }}</td>
                                     <td class="px-4 py-3">
                                         @if ($enrollment->danceClass?->category)
@@ -99,6 +106,7 @@
                     <table class="min-w-full divide-y divide-line text-left">
                         <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                             <tr>
+                                <th class="px-4 py-2.5 w-12">No</th>
                                 <th class="px-4 py-2.5">Tanggal Pengajuan</th>
                                 <th class="px-4 py-2.5">Kelas</th>
                                 <th class="px-4 py-2.5">Status</th>
@@ -108,6 +116,7 @@
                         <tbody class="divide-y divide-line text-sm">
                             @foreach ($student->enrollments as $enrollment)
                                 <tr>
+                                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                     <td class="px-4 py-3 text-ink-2 tabular-nums">{{ $enrollment->created_at?->format('d/m/Y H:i') }}</td>
                                     <td class="px-4 py-3 font-medium text-ink">{{ $enrollment->danceClass?->name ?? '-' }}</td>
                                     <td class="px-4 py-3">
@@ -135,6 +144,7 @@
                     <table class="min-w-full divide-y divide-line text-left">
                         <thead class="bg-[#FAFAFA] text-xs font-medium text-ink-2">
                             <tr>
+                                <th class="px-4 py-2.5 w-12">No</th>
                                 <th class="px-4 py-2.5">Tanggal</th>
                                 <th class="px-4 py-2.5">Kelas</th>
                                 <th class="px-4 py-2.5">Periode</th>
@@ -145,6 +155,7 @@
                         <tbody class="divide-y divide-line text-sm">
                             @foreach ($assessments as $assessment)
                                 <tr>
+                                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ $loop->iteration }}</td>
                                     <td class="px-4 py-3 text-ink-2 tabular-nums">{{ $assessment->assessment_date?->format('d/m/Y') }}</td>
                                     <td class="px-4 py-3 font-medium text-ink">{{ $assessment->enrollment?->danceClass?->name ?? '-' }}</td>
                                     <td class="px-4 py-3 text-ink-2">{{ $assessment->period }}</td>
@@ -166,5 +177,55 @@
                 </div>
             @endif
         </x-card>
+    </div>
+
+        {{-- Modal Edit Siswa dari Halaman Detail --}}
+        <x-modal
+            name="edit-student-detail-modal"
+            title="Edit Siswa"
+            max-width="lg"
+            :show="$hasEditErrors"
+        >
+            <form id="edit-student-detail-form" method="POST" action="{{ route('admin.students.update', $student) }}" class="space-y-4">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="modal_context" value="student_show_edit">
+
+                <x-form.input name="name" label="Nama lengkap" :value="$student->name" required />
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <x-form.input name="email" type="email" label="Email" :value="$student->email" required />
+                    <x-form.input name="phone" label="Nomor telepon" :value="$student->phone" required class="tabular-nums" />
+                </div>
+
+                <x-form.date
+                    name="date_of_birth"
+                    label="Tanggal lahir"
+                    :value="$student->studentProfile?->date_of_birth?->toDateString()"
+                    required
+                />
+
+                <x-form.textarea
+                    name="address"
+                    label="Alamat"
+                    :value="$student->studentProfile?->address"
+                    rows="3"
+                />
+
+                <div class="border-t border-line pt-4">
+                    <x-form.toggle
+                        name="is_active"
+                        label="Status akun aktif"
+                        description="Nonaktifkan jika akun tidak lagi diperbolehkan masuk."
+                        :checked="$student->is_active"
+                    />
+                </div>
+            </form>
+
+            <x-slot:footer>
+                <x-button variant="secondary" @click="$dispatch('close-modal', 'edit-student-detail-modal')">Batal</x-button>
+                <x-button type="submit" form="edit-student-detail-form" variant="primary">Simpan Perubahan</x-button>
+            </x-slot:footer>
+        </x-modal>
     </div>
 </x-layouts.app>

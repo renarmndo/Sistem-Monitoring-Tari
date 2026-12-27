@@ -32,12 +32,9 @@ it('renders guest auth screens using breadcrumb navigation without back button',
         ->assertDontSee('Kembali');
 });
 
-it('renders dev ui styleguide cleanly without errors when viewed', function () {
-    $view = view('dev.ui')->render();
-
-    expect($view)
-        ->toContain('Design System Styleguide (Dev Only)')
-        ->toContain('aria-label="Breadcrumb"')
-        ->toContain('Ballet Kids Pemula')
-        ->not->toContain('Kembali');
+it('renders landing page without back buttons and with responsive navigation', function () {
+    $this->get(route('public.landing'))
+        ->assertOk()
+        ->assertSee('aria-label="Toggle menu navigasi"', false)
+        ->assertDontSee('Kembali');
 });

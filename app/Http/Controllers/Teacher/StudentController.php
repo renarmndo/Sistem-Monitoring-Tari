@@ -37,7 +37,7 @@ class StudentController extends Controller
                 });
             })
             ->latest('verified_at')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('teacher.students.index', [

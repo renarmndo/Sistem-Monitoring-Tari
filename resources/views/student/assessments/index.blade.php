@@ -67,20 +67,21 @@
 
             @if ($assessments->isEmpty())
                 <tr>
-                    <td colspan="7">
+                    <td colspan="8">
                         <x-empty-state message="Belum ada nilai atau catatan evaluasi yang tersedia." />
                     </td>
                 </tr>
             @else
                 <x-slot:head>
                     <tr>
+                        <th class="px-4 py-2.5 w-12">No</th>
                         <th class="px-4 py-2.5">Tanggal</th>
                         <th class="px-4 py-2.5">Kelas</th>
                         <th class="px-4 py-2.5">Periode</th>
                         <th class="px-4 py-2.5 text-right">Skor</th>
                         <th class="px-4 py-2.5">Predikat</th>
                         <th class="px-4 py-2.5">Penilai &amp; Catatan</th>
-                        <th class="px-4 py-2.5 text-right">Aksi</th>
+                        <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                     </tr>
                 </x-slot:head>
 
@@ -103,6 +104,7 @@
                         ];
                     @endphp
                     <tr class="hover:bg-[#FAFAFA]">
+                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($assessments->firstItem() ?? 1) + $loop->index }}</td>
                         <td class="px-4 py-3 text-ink-2 tabular-nums whitespace-nowrap">
                             {{ $assessment->assessment_date?->format('d/m/Y') }}
                         </td>
@@ -130,9 +132,9 @@
                             </p>
                         </td>
                         <td class="px-4 py-3 text-right whitespace-nowrap">
-                            <x-button variant="secondary" size="sm" @click="openDetail({{ Js::from($detailPayload) }})">
-                                Detail
-                            </x-button>
+                            <x-action-menu :label="'Aksi nilai '.($class?->name ?? '')">
+                                <x-action-item @click="openDetail({{ Js::from($detailPayload) }})">Lihat Detail Evaluasi</x-action-item>
+                            </x-action-menu>
                         </td>
                     </tr>
                 @endforeach

@@ -46,7 +46,7 @@
         <x-table>
             @if ($enrollments->isEmpty())
                 <tr>
-                    <td colspan="6">
+                    <td colspan="7">
                         <x-empty-state message="Anda belum pernah mengajukan pendaftaran kelas tari.">
                             <x-slot:action>
                                 <x-button :href="route('student.classes.index')" variant="primary">Lihat Daftar Kelas</x-button>
@@ -57,12 +57,13 @@
             @else
                 <x-slot:head>
                     <tr>
+                        <th class="px-4 py-2.5 w-12">No</th>
                         <th class="px-4 py-2.5">Kelas</th>
                         <th class="px-4 py-2.5">Kategori</th>
                         <th class="px-4 py-2.5">Tanggal Pengajuan</th>
                         <th class="px-4 py-2.5">Status</th>
                         <th class="px-4 py-2.5">Keterangan</th>
-                        <th class="px-4 py-2.5 text-right">Aksi</th>
+                        <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                     </tr>
                 </x-slot:head>
 
@@ -91,6 +92,7 @@
                         ] : null;
                     @endphp
                     <tr class="hover:bg-[#FAFAFA]">
+                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($enrollments->firstItem() ?? 1) + $loop->index }}</td>
                         <td class="px-4 py-3">
                             <p class="font-medium text-ink">{{ $class?->name ?? '-' }}</p>
                             <p class="mt-0.5 text-xs text-ink-3">{{ $class?->teacher?->name ?? '-' }}</p>
@@ -119,22 +121,17 @@
                                 <p class="text-xs text-ink-3">Menunggu verifikasi admin</p>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                            @if ($isRejected)
-                                <x-button variant="secondary" size="sm" @click="openReason({{ Js::from($reasonPayload) }})">
-                                    Lihat Alasan
-                                </x-button>
-
-                                @if ($canReEnroll && $reEnrollPayload)
-                                    <x-button variant="primary" size="sm" @click="openReEnroll({{ Js::from($reEnrollPayload) }})">
-                                        Daftar Ulang
-                                    </x-button>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <x-action-menu :label="'Aksi pendaftaran '.($class?->name ?? '')">
+                                @if ($isRejected)
+                                    <x-action-item @click="openReason({{ Js::from($reasonPayload) }})">Lihat Alasan</x-action-item>
+                                    @if ($canReEnroll && $reEnrollPayload)
+                                        <x-action-item variant="brand" @click="openReEnroll({{ Js::from($reEnrollPayload) }})">Daftar Ulang</x-action-item>
+                                    @endif
+                                @elseif ($class)
+                                    <x-action-item :href="route('student.classes.show', $class)">Detail Kelas</x-action-item>
                                 @endif
-                            @elseif ($class)
-                                <x-button :href="route('student.classes.show', $class)" variant="secondary" size="sm">
-                                    Detail Kelas
-                                </x-button>
-                            @endif
+                            </x-action-menu>
                         </td>
                     </tr>
                 @endforeach

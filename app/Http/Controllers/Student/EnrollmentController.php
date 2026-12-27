@@ -32,7 +32,7 @@ class EnrollmentController extends Controller
                 'verifier',
             ])
             ->latest()
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         $activeClassIds = Enrollment::query()

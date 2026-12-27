@@ -12,12 +12,13 @@
         ['label' => 'Tambah Kelas'],
     ]"
 >
-    <x-page-header
-        title="Tambah Kelas"
-        description="Buat kelas tari baru, tentukan kategori, guru pengajar, dan kapasitas maksimal."
-    />
+    <div class="mx-auto max-w-3xl">
+        <x-page-header
+            title="Tambah Kelas"
+            description="Buat kelas tari baru, tentukan kategori, guru pengajar, dan kapasitas maksimal."
+        />
 
-    <x-card class="max-w-2xl">
+        <x-card>
         <form method="POST" action="{{ route('admin.classes.store') }}" class="space-y-4">
             @csrf
 
@@ -75,5 +76,6 @@
                 <x-button type="submit" variant="primary">Simpan Kelas</x-button>
             </div>
         </form>
-    </x-card>
+        </x-card>
+    </div>
 </x-layouts.app>

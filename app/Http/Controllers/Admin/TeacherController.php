@@ -34,7 +34,7 @@ class TeacherController extends Controller
                 $query->where('is_active', $request->query('status') === 'active');
             })
             ->orderBy('name')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('admin.teachers.index', [

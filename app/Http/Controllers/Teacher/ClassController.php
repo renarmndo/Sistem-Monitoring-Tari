@@ -22,7 +22,7 @@ class ClassController extends Controller
                 $query->where('name', 'like', "%{$search}%");
             })
             ->orderBy('name')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('teacher.classes.index', [
@@ -30,7 +30,7 @@ class ClassController extends Controller
         ]);
     }
 
-    public function show(DanceClass $class): View
+    public function show(Request $request, DanceClass $class): View
     {
         Gate::authorize('viewAsTeacher', $class);
 
@@ -45,7 +45,7 @@ class ClassController extends Controller
                 'assessments' => fn ($query) => $query->orderByDesc('assessment_date')->orderByDesc('id'),
             ])
             ->latest('verified_at')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('teacher.classes.show', [

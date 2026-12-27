@@ -6,12 +6,13 @@
         ['label' => 'Tambah Siswa'],
     ]"
 >
-    <x-page-header
-        title="Tambah Siswa"
-        description="Buat akun siswa baru secara manual oleh administrator."
-    />
+    <div class="mx-auto max-w-3xl">
+        <x-page-header
+            title="Tambah Siswa"
+            description="Buat akun siswa baru secara manual oleh administrator."
+        />
 
-    <x-card class="max-w-2xl">
+        <x-card>
         <form method="POST" action="{{ route('admin.students.store') }}" class="space-y-4">
             @csrf
 
@@ -45,5 +46,6 @@
                 <x-button type="submit" variant="primary">Simpan Siswa</x-button>
             </div>
         </form>
-    </x-card>
+        </x-card>
+    </div>
 </x-layouts.app>

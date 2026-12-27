@@ -24,13 +24,14 @@
 
         @if ($enrollments->isEmpty())
             <tr>
-                <td colspan="6">
+                <td colspan="7">
                     <x-empty-state message="Belum ada siswa aktif pada kelas yang sesuai filter." />
                 </td>
             </tr>
         @else
             <x-slot:head>
                 <tr>
+                    <th class="px-4 py-2.5 w-12">No</th>
                     <th class="px-4 py-2.5">Nama Siswa</th>
                     <th class="px-4 py-2.5">Kelas</th>
                     <th class="px-4 py-2.5">Usia / Tanggal Lahir</th>
@@ -47,6 +48,7 @@
                     $latestAssessment = $enrollment->assessments->first();
                 @endphp
                 <tr class="hover:bg-[#FAFAFA]">
+                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($enrollments->firstItem() ?? 1) + $loop->index }}</td>
                     <td class="px-4 py-3">
                         <p class="font-medium text-ink">{{ $student?->name ?? '-' }}</p>
                         <p class="mt-0.5 text-xs text-ink-3">{{ $student?->email ?? '-' }}</p>

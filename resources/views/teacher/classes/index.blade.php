@@ -17,24 +17,26 @@
 
         @if ($classes->isEmpty())
             <tr>
-                <td colspan="6">
+                <td colspan="7">
                     <x-empty-state message="Belum ada kelas tari yang ditugaskan kepada Anda." />
                 </td>
             </tr>
         @else
             <x-slot:head>
                 <tr>
+                    <th class="px-4 py-2.5 w-12">No</th>
                     <th class="px-4 py-2.5">Nama Kelas</th>
                     <th class="px-4 py-2.5">Kategori</th>
                     <th class="px-4 py-2.5 text-right">Siswa / Kapasitas</th>
                     <th class="px-4 py-2.5 text-right">Jumlah Jadwal</th>
                     <th class="px-4 py-2.5">Status</th>
-                    <th class="px-4 py-2.5 text-right">Aksi</th>
+                    <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                 </tr>
             </x-slot:head>
 
             @foreach ($classes as $class)
                 <tr class="hover:bg-[#FAFAFA]">
+                    <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($classes->firstItem() ?? 1) + $loop->index }}</td>
                     <td class="px-4 py-3 font-medium text-ink">{{ $class->name }}</td>
                     <td class="px-4 py-3">
                         @if ($class->category)
@@ -53,9 +55,10 @@
                         </x-badge>
                     </td>
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <x-button :href="route('teacher.classes.show', $class)" variant="secondary" size="sm">
-                            Detail
-                        </x-button>
+                        <x-action-menu :label="'Aksi kelas '.$class->name">
+                            <x-action-item :href="route('teacher.classes.show', $class)">Lihat Detail Kelas</x-action-item>
+                            <x-action-item :href="route('teacher.assessments.index', ['dance_class_id' => $class->id])">Penilaian Siswa</x-action-item>
+                        </x-action-menu>
                     </td>
                 </tr>
             @endforeach

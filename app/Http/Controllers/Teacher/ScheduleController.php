@@ -33,7 +33,7 @@ class ScheduleController extends Controller
             ->when($request->filled('period'), fn ($query) => $query->where('period', $request->query('period')))
             ->orderBy('day_of_week')
             ->orderBy('start_time')
-            ->paginate(10)
+            ->paginate($this->perPage($request))
             ->withQueryString();
 
         return view('teacher.schedules.index', [

@@ -58,7 +58,7 @@ class AssessmentController extends Controller
                         ->orderByDesc('id'),
                 ])
                 ->orderBy('id')
-                ->paginate(10)
+                ->paginate($this->perPage($request))
                 ->withQueryString()
             : null;
 

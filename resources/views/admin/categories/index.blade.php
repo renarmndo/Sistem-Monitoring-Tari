@@ -69,7 +69,7 @@
 
             @if ($categories->isEmpty())
                 <tr>
-                    <td colspan="5">
+                    <td colspan="6">
                         <x-empty-state message="Belum ada kategori kelas yang sesuai filter.">
                             <x-slot:action>
                                 <x-button variant="primary" @click="openCreate()">Tambah Kategori</x-button>
@@ -80,11 +80,12 @@
             @else
                 <x-slot:head>
                     <tr>
+                        <th class="px-4 py-2.5 w-12">No</th>
                         <th class="px-4 py-2.5">Nama Kategori</th>
                         <th class="px-4 py-2.5">Rentang Usia</th>
                         <th class="px-4 py-2.5 text-right">Jumlah Kelas</th>
                         <th class="px-4 py-2.5">Status</th>
-                        <th class="px-4 py-2.5 text-right">Aksi</th>
+                        <th class="px-4 py-2.5 text-right w-16">Aksi</th>
                     </tr>
                 </x-slot:head>
 
@@ -100,6 +101,7 @@
                         ];
                     @endphp
                     <tr class="hover:bg-[#FAFAFA]">
+                        <td class="px-4 py-3 text-ink-3 tabular-nums">{{ ($categories->firstItem() ?? 1) + $loop->index }}</td>
                         <td class="px-4 py-3">
                             <p class="font-medium text-ink">{{ $category->name }}</p>
                             @if ($category->description)
@@ -113,21 +115,12 @@
                                 {{ $category->is_active ? 'Aktif' : 'Nonaktif' }}
                             </x-badge>
                         </td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                            <x-button
-                                variant="secondary"
-                                size="sm"
-                                @click="openEdit({{ Js::from($categoryPayload) }})"
-                            >
-                                Edit
-                            </x-button>
-                            <x-button
-                                variant="danger-outline"
-                                size="sm"
-                                @click="$dispatch('open-modal', 'delete-category-{{ $category->id }}')"
-                            >
-                                Hapus
-                            </x-button>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <x-action-menu :label="'Aksi untuk '.$category->name">
+                                <x-action-item @click="openEdit({{ Js::from($categoryPayload) }})">Edit Kategori</x-action-item>
+                                <div class="my-1 border-t border-line"></div>
+                                <x-action-item variant="danger" @click="$dispatch('open-modal', 'delete-category-{{ $category->id }}')">Hapus Kategori</x-action-item>
+                            </x-action-menu>
                         </td>
                     </tr>
                 @endforeach

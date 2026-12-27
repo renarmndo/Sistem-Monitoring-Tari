@@ -6,12 +6,13 @@
         ['label' => 'Edit Guru'],
     ]"
 >
-    <x-page-header
-        title="Edit Guru"
-        description="Perbarui biodata, status akun, dan izin penilaian untuk {{ $teacher->name }}."
-    />
+    <div class="mx-auto max-w-3xl">
+        <x-page-header
+            title="Edit Guru"
+            description="Perbarui biodata, status akun, dan izin penilaian untuk {{ $teacher->name }}."
+        />
 
-    <x-card class="max-w-2xl">
+        <x-card>
         <form method="POST" action="{{ route('admin.teachers.update', $teacher) }}" class="space-y-4">
             @csrf
             @method('PUT')
@@ -57,5 +58,6 @@
                 <x-button type="submit" variant="primary">Simpan Perubahan</x-button>
             </div>
         </form>
-    </x-card>
+        </x-card>
+    </div>
 </x-layouts.app>
